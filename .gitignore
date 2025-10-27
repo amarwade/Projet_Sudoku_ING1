@@ -1,0 +1,9 @@
+# fichiers Code::Blocks
+bin/
+obj/
+*.depend
+*.layout
+# Fichiers temporaires
+*.exe
+*.o
+*.out
