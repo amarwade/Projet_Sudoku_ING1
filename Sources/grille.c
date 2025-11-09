@@ -1,4 +1,5 @@
 #include "../Headers/grille.h"
+#include "../Headers/menu.h"
 
 void initGrille(int grille[9][9]){
     for(int ligne = 0; ligne < 9; ligne++){
@@ -10,6 +11,7 @@ void initGrille(int grille[9][9]){
 
 
 void afficherGrille(int grille[9][9]){
+    nettoyerEcran();
     printf("\n");
     for(int ligne = 0; ligne < 9; ligne++){
         if(ligne % 3 == 0 && ligne != 0){
