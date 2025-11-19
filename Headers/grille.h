@@ -1,7 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
-
-void initGrille(int grille[9][9]);
-
-void afficherGrille(int grille [9][9]);
+void generer();
+void nettoyerEcran();
+void initialiser();
+void generermoyen();
