@@ -6,8 +6,10 @@
 void jouer(){
     int choix;
     int niveau;
-    int grille[9][9];
-    initGrille(grille);
+    int grilleComplet[9][9];
+    int grilleDepart[9][9];
+    int grilleJoueur[9][9];
+    
     
     HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
     // Changer la couleur en cyan brillant
@@ -19,26 +21,30 @@ void jouer(){
         while (getchar() != '\n'); // vider le buffer si nécessaire
 
         switch(choix) {
-
+            
             case 1:
                 afficherNiveauxDifficulte();
                 niveau = choixNiveauDifficulte();      //Choisir le niveau de difficulté
 
                 switch (niveau) {
                     case 1:
-                        printf("Tu as choisi la difficulté facile\n");
-                        afficherGrille(grille);
+                        chargerGrilleComplete(grilleComplet, "grilleComplete.txt");
+                        genererGrilleDepart(grilleComplet, grilleDepart, 40); // facile : 40 cases vides
+                        copierDansGrilleJoueur(grilleDepart, grilleJoueur);
+                        afficherGrille(grilleJoueur);
                         {
                             int c;
-                            while ((c = getchar()) != '\n' && c != EOF) {} // consommer éventuels résidus
+                            while ((c = getchar()) != '\n' && c != EOF) {}
                             printf("Appuyez sur Entree pour revenir au menu...");
-                            getchar(); // attendre l'utilisateur
+                            getchar();
                         }
                         break;
 
                     case 2:
-                        printf("Tu as choisi la difficulté normale\n");
-                        afficherGrille(grille);
+                        chargerGrilleComplete(grilleComplet, "grilleComplete.txt");
+                        genererGrilleDepart(grilleComplet, grilleDepart, 50); // moyen : 50 cases vides
+                        copierDansGrilleJoueur(grilleDepart, grilleJoueur);
+                        afficherGrille(grilleJoueur);
                         {
                             int c;
                             while ((c = getchar()) != '\n' && c != EOF) {}
@@ -48,8 +54,11 @@ void jouer(){
                         break;
 
                     case 3:
-                        printf("Tu as choisi la difficulté difficile\n");
-                        afficherGrille(grille);
+                        chargerGrilleComplete(grilleComplet, "grilleComplete.txt");
+                        genererGrilleDepart(grilleComplet, grilleDepart, 60); // difficile : 60 cases vides
+                        copierDansGrilleJoueur(grilleDepart, grilleJoueur);
+                        afficherGrille(grilleJoueur);
+                        afficherGrille(grilleJoueur);
                         {
                             int c;
                             while ((c = getchar()) != '\n' && c != EOF) {}
