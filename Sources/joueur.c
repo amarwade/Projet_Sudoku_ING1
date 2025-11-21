@@ -1,6 +1,7 @@
 #include "../Headers/joueur.h"
 #include "../Headers/menu.h"
 #include "../Headers/grille.h"
+#include "../Headers/saisie.h"
 #include <windows.h> // Pour les couleurs sur Windows
 
 void jouer(){
@@ -9,13 +10,12 @@ void jouer(){
     int grilleComplet[9][9];
     int grilleDepart[9][9];
     int grilleJoueur[9][9];
-    
+    int indexCase;
     
     HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
-    // Changer la couleur en cyan brillant
-    SetConsoleTextAttribute(hConsole, FOREGROUND_BLUE | FOREGROUND_GREEN | FOREGROUND_INTENSITY);
     
     do {
+        SetConsoleTextAttribute(hConsole, FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_INTENSITY);
         afficherMenuPrincipal();
         choix = choixMenu();
         while (getchar() != '\n'); // vider le buffer si nécessaire
@@ -32,6 +32,7 @@ void jouer(){
                         genererGrilleDepart(grilleComplet, grilleDepart, 40); // facile : 40 cases vides
                         copierDansGrilleJoueur(grilleDepart, grilleJoueur);
                         afficherGrille(grilleJoueur);
+                        indexCase = demandeLigneColonne();
                         {
                             int c;
                             while ((c = getchar()) != '\n' && c != EOF) {}
@@ -45,6 +46,7 @@ void jouer(){
                         genererGrilleDepart(grilleComplet, grilleDepart, 50); // moyen : 50 cases vides
                         copierDansGrilleJoueur(grilleDepart, grilleJoueur);
                         afficherGrille(grilleJoueur);
+                        indexCase = demandeLigneColonne();
                         {
                             int c;
                             while ((c = getchar()) != '\n' && c != EOF) {}
@@ -59,6 +61,7 @@ void jouer(){
                         copierDansGrilleJoueur(grilleDepart, grilleJoueur);
                         afficherGrille(grilleJoueur);
                         afficherGrille(grilleJoueur);
+                        indexCase = demandeLigneColonne();
                         {
                             int c;
                             while ((c = getchar()) != '\n' && c != EOF) {}
