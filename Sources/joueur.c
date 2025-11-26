@@ -21,7 +21,7 @@ void jouer(){
         while (getchar() != '\n'); // vider le buffer si nécessaire
 
         switch(choix) {
-
+            
             case 1:
                 afficherNiveauxDifficulte();
                 niveau = choixNiveauDifficulte();      //Choisir le niveau de difficulté
