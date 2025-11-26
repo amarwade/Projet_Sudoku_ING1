@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
+#include <string.h> 
 
 void afficherMenuPrincipal(); //ok
 void afficherAide(); //ok
@@ -9,4 +9,3 @@ void nettoyerEcran(); //ok
 void afficherNiveauxDifficulte(); // ok
 int choixMenu(); //ok
 int choixNiveauDifficulte(); //ok
-
