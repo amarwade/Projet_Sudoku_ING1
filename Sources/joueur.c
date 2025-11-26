@@ -11,9 +11,9 @@ void jouer(){
     int grilleDepart[9][9];
     int grilleJoueur[9][9];
     int indexCase;
-    
+
     HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
-    
+
     do {
         SetConsoleTextAttribute(hConsole, FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_INTENSITY);
         afficherMenuPrincipal();
@@ -32,13 +32,43 @@ void jouer(){
                         genererGrilleDepart(grilleComplet, grilleDepart, 40); // facile : 40 cases vides
                         copierDansGrilleJoueur(grilleDepart, grilleJoueur);
                         afficherGrille(grilleJoueur);
-                        indexCase = demandeLigneColonne();
-                        {
-                            int c;
-                            while ((c = getchar()) != '\n' && c != EOF) {}
-                            printf("Appuyez sur Entree pour revenir au menu...");
-                            getchar();
+                       /* indexCase = demandeLigneColonne(); */
+                         int continuer = 1; /* On a pas besoin de redefinir cette variable dans case 2 et 3 */
+                        do {
+                        afficherGrille(grilleJoueur);
+                        int ligne, colonne, valeur;
+                        ligne = choixLigne();
+                        colonne = choixcolonne();
+                        valeur = modifiervaleur();
+
+
+                        if (ligne == 10 || valeur == 10 || colonne == 10){
+                            continuer = 0;
+                            break;
+                        } /* Boucle tant qu'on a pas tapé 10 dans une des lignes */
+
+                        if (grilleJoueur[ligne - 1][colonne - 1] == 0 ){
+                        grilleJoueur[ligne - 1][colonne - 1] = valeur;
                         }
+                        else if (grilleJoueur[ligne - 1][colonne - 1] != 0) {
+                            COORD position;
+                            HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
+                             position.X = 60;
+                                position.Y = 23;
+                            SetConsoleCursorPosition(hConsole, position);
+                        printf("<<Ce chiffre n'est pas modifiable>>");
+                        getchar();
+                        getchar(); /*Sinon le message passe trop vite */
+                        }
+
+
+                        afficherGrille(grilleJoueur);
+                        }
+                         while (continuer);
+
+
+
+
                         break;
 
                     case 2:
@@ -46,13 +76,42 @@ void jouer(){
                         genererGrilleDepart(grilleComplet, grilleDepart, 50); // moyen : 50 cases vides
                         copierDansGrilleJoueur(grilleDepart, grilleJoueur);
                         afficherGrille(grilleJoueur);
-                        indexCase = demandeLigneColonne();
-                        {
-                            int c;
-                            while ((c = getchar()) != '\n' && c != EOF) {}
-                            printf("Appuyez sur Entree pour revenir au menu...");
-                            getchar();
+                       /* indexCase = demandeLigneColonne(); */
+
+                        do {
+                        afficherGrille(grilleJoueur);
+                        int ligne, colonne, valeur;
+                        ligne = choixLigne();
+                        colonne = choixcolonne();
+                        valeur = modifiervaleur();
+
+
+                        if (ligne == 10 || valeur == 10 || colonne == 10){
+                            continuer = 0;
+                            break;
                         }
+
+                        if (grilleJoueur[ligne - 1][colonne - 1] == 0 ){
+                        grilleJoueur[ligne - 1][colonne - 1] = valeur;
+                        }
+                        else if (grilleJoueur[ligne - 1][colonne - 1] != 0) {
+                            COORD position;
+                            HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
+
+                             position.X = 60;
+                                position.Y = 23;
+                            SetConsoleCursorPosition(hConsole, position);
+                        printf("<<Ce chiffre n'est pas modifiable>>");
+                        getchar();
+                        getchar(); /*Sinon le message passe trop vite */
+                        }
+
+
+                        afficherGrille(grilleJoueur);
+                        }
+                         while (continuer);
+
+
                         break;
 
                     case 3:
@@ -61,13 +120,42 @@ void jouer(){
                         copierDansGrilleJoueur(grilleDepart, grilleJoueur);
                         afficherGrille(grilleJoueur);
                         afficherGrille(grilleJoueur);
-                        indexCase = demandeLigneColonne();
-                        {
-                            int c;
-                            while ((c = getchar()) != '\n' && c != EOF) {}
-                            printf("Appuyez sur Entree pour revenir au menu...");
-                            getchar();
+                        /*indexCase = demandeLigneColonne();*/
+
+                        do {
+                        afficherGrille(grilleJoueur);
+                        int ligne, colonne, valeur;
+                        ligne = choixLigne();
+                        colonne = choixcolonne();
+                        valeur = modifiervaleur();
+
+
+                        if (ligne == 10 || valeur == 10 || colonne == 10){
+                            continuer = 0;
+                            break;
                         }
+
+                        if (grilleJoueur[ligne - 1][colonne - 1] == 0 ){
+                        grilleJoueur[ligne - 1][colonne - 1] = valeur;
+                        }
+                        else if (grilleJoueur[ligne - 1][colonne - 1] != 0) {
+                            COORD position;
+                            HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
+
+                             position.X = 60;
+                                position.Y = 23;
+                            SetConsoleCursorPosition(hConsole, position);
+                        printf("<<Ce chiffre n'est pas modifiable>>");
+                        getchar();
+                        getchar(); /*Sinon le message passe trop vite */
+                        }
+
+
+                        afficherGrille(grilleJoueur);
+                        }
+                         while (continuer);
+
+
                         break;
 
                     case 4:
