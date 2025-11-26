@@ -1,165 +1,119 @@
 #include "../Headers/grille.h"
 #include "../Headers/menu.h"
 
-void initGrille(int grille[9][9]){
-    for(int ligne = 0; ligne < 9; ligne++){
-        for(int colonne = 0; colonne < 9; colonne++){
-            grille[ligne][colonne] = 0;
+void copierDansGrilleJoueur(int grilleDepart[9][9], int grilleJoueur[9][9]) {
+    for (int i = 0; i < 9; i++) {
+        for (int j = 0; j < 9; j++) {
+            grilleJoueur[i][j] = grilleDepart[i][j];
         }
     }
 }
 
+void chargerGrilleComplete(int grille[9][9], const char *fichier) {
+    FILE *f = fopen(fichier, "r");
+    if (!f) {
+        printf("Erreur : impossible d'ouvrir %s\n", fichier);
+        exit(1);
+    }
+
+    for (int i = 0; i < 9; i++) {
+        for (int j = 0; j < 9; j++) {
+            fscanf(f, "%d", &grille[i][j]); // Lire chaque entier de la grille
+        }
+    }
+
+    fclose(f);
+}
+
+void genererGrilleDepart(int grilleComplete[9][9], int grilleDepart[9][9], int nbCasesAVider) {
+    // Copie la grille compl√®te dans la grille d√©part
+    copierDansGrilleJoueur(grilleComplete, grilleDepart);
+
+    srand(time(NULL));  // Initialisation du random
+
+    int count = 0;
+    while (count < nbCasesAVider) {
+        int ligne = rand() % 9;
+        int colonne = rand() % 9;
+
+        if (grilleDepart[ligne][colonne] != 0) { 
+            grilleDepart[ligne][colonne] = 0;   // on vide la case
+            count++;
+        }
+    }
+}
 
 void afficherGrille(int grille[9][9]){
     nettoyerEcran();
-    printf("\n");
-    for(int ligne = 0; ligne < 9; ligne++){
-        if(ligne % 3 == 0 && ligne != 0){
-           printf("--------------\n");
+    printf("\n-------------------------\n");
+    for(int ligne = 0; ligne < 9; ligne++){ // Parcours des lignes
+        if(ligne % 3 == 0 && ligne != 0){ // Affiche une ligne horizontale toutes les 3 lignes
+           printf("-------------------------\n");
         }
-         for(int colonne = 0; colonne < 9; colonne++){
-            if (colonne% 3 == 0 && colonne != 0){
+         for(int colonne = 0; colonne < 9; colonne++){ // Parcours des colonnes
+            if (colonne% 3 == 0 || colonne == 0 || colonne == 9){ // Affiche une ligne verticale toutes les 3 colonnes
                 printf("| ");
             }
-            printf("%d", grille[ligne][colonne]);
+            printf("%d ", grille[ligne][colonne]);
          }
-         printf("\n");
+         if (ligne !=8){
+            printf("|\n|       |       |       |\n");
+         }else{
+            printf("|\n");
+         }
     }
+    printf("-------------------------\n");
     printf("\n");
 }
-
-void genererfacile(){
-    nettoyerEcran();
-    int ligne, colonne;
-    int tab[9][9]; // tab 9x9
-
-        for(colonne=0;colonne<9; ++colonne)
-    {
-        for(ligne=0; ligne<9; ++ligne)
-        tab[colonne][ligne] = (ligne + colonne*3 +colonne /3) %9 +1 ; //colonne*3 permet un dÈcalage de 3 par ligne et , colonne/3 permet un dÈcalage de +1 tous les groupes de 3 lignes, %9 permet de rester dans la plage 0-8 et "+1" dans la plage 1-9
+int ligneValide(int grille[9][9], int ligne){
+    int chiffreVu[9] = {0};
+    for(int i=0; i<9; i++){
+        int n = grille[ligne][i];
+        //verifier si chiffre valide
+        if(n < 1 || n > 9){
+            return 0;
+        }
+        //verifier s'il y'a un chiffre r√©p√©t√©
+        if(chiffreVu[n] == 1){
+            return 0;
+        }
+        //apres chaque verification on met √† 1 dans le tableau pour dire qu'on a deja verifi√© ce chiffre 
+        chiffreVu[n] = 1;
     }
-
-initialiser(tab,30); // Augmenter selon la difficultÈ
-
-    printf(" -------------------------\n");
-
-        for(ligne=0;ligne<9; ++ligne)
-    {
-
-    printf(" |");
-
-        for(colonne=0; colonne<9; ++colonne) {
-
-
-    printf("%d ", tab[ligne][colonne]);
-
-    // Partie pour afficher le grillage
-
-    if ((colonne + 1) % 3 == 0)
-     printf(" |");  // Toutes les 3 colonnes on met une barre verticale
-
-                                        }
-
-      printf("\n"); // Saut d'une ligne
-
-      if ((ligne + 1) % 3 == 0 )
-         printf(" -------------------------\n"); // Toutes les 3 ligne on met une barre horizontale
+    return 1;
 }
-}
-
-
-void generermoyen(){
-    nettoyerEcran();
-    int ligne, colonne;
-    int tab[9][9]; // tab 9x9
-
-        for(colonne=0;colonne<9; ++colonne)
-    {
-        for(ligne=0; ligne<9; ++ligne)
-      tab[colonne][ligne] = (ligne + colonne*3 +colonne /3) %9 +1 ; //colonne*3 permet un dÈcalage de 3 par ligne et , colonne/3 permet un dÈcalage de +1 tous les groupes de 3 lignes, %9 permet de rester dans la plage 0-8 et "+1" dans la plage 1-9
+int colonneValide(int grille[9][9], int colonne){
+    int chiffreVu[9] = {0};
+    for(int i=0; i<9; i++){
+        int n = grille[colonne][i];
+        //verifier si chiffre valide
+        if(n < 1 || n > 9){
+            return 0;
+        }
+        //si on a deja vu le chiffre 
+        if(chiffreVu[n] == 1){
+            return 0;
+        }
+        //apres chaque verification on met √† 1 dans le tableau chiffreVu pour dire qu'on a deja verifi√© ce chiffre 
+        chiffreVu[n] = 1;
     }
-
-    initialiser(tab,40); // Augmenter selon la difficultÈ
-
-    printf(" -------------------------\n");
-
-        for(ligne=0;ligne<9; ++ligne)
-    {
-
-    printf(" |");
-
-    for(colonne=0; colonne<9; ++colonne) {
-
-
-    printf("%d ", tab[ligne][colonne]);
-
-    // Partie pour afficher le grillage
-
-    if ((colonne + 1) % 3 == 0)
-     printf(" |");  // Toutes les 3 colonnes on met une barre verticale
-
-                                        }
-
-      printf("\n"); // Saut d'une ligne
-
-      if ((ligne + 1) % 3 == 0 )
-         printf(" -------------------------\n"); // Toutes les 3 ligne on met une barre horizontale
-}
+    return 1;
 }
 
-
-
-void genererdifficile(){
-    nettoyerEcran();
-    int ligne, colonne;
-    int tab[9][9]; // tab 9x9
-
-        for(colonne=0;colonne<9; ++colonne)
-    {
-        for(ligne=0; ligne<9; ++ligne)
-      tab[colonne][ligne] = (ligne + colonne*3 +colonne /3) %9 +1 ; //colonne*3 permet un dÈcalage de 3 par ligne et , colonne/3 permet un dÈcalage de +1 tous les groupes de 3 lignes, %9 permet de rester dans la plage 0-8 et "+1" dans la plage 1-9
+int blocValide(int grille[9][9], int debutLigne, int debutColonne){
+    int chiffreVu[9] = {0};
+    for(int ligne=0; ligne < 3; ligne++){
+        for (int colonne  = 0; colonne < 3; colonne++)
+        {
+            int n = grille[debutLigne + ligne][debutColonne + colonne];
+            if(n < 1 || n > 9){
+                return 0;
+            }
+            if(chiffreVu[n] == 1){
+                return 0;
+            }
+            chiffreVu[n] = 1;
+        }  
     }
-
-initialiser(tab,55); // Augmenter selon la difficultÈ
-
-    printf(" -------------------------\n");
-
-        for(ligne=0;ligne<9; ++ligne)
-    {
-
-    printf(" |");
-
-        for(colonne=0; colonne<9; ++colonne) {
-
-
-    printf("%d ", tab[ligne][colonne]);
-
-    // Partie pour afficher le grillage
-
-    if ((colonne + 1) % 3 == 0)
-     printf(" |");  // Toutes les 3 colonnes on met une barre verticale
-
-                                        }
-
-      printf("\n"); // Saut d'une ligne
-
-      if ((ligne + 1) % 3 == 0 )
-         printf(" -------------------------\n"); // Toutes les 3 ligne on met une barre horizontale
+    return 1;
 }
-}
-
-
-void initialiser(int grille[9][9], int nmbrede0){
-nettoyerEcran();
- int k = 0;
-
- while (k<nmbrede0) {
- int i = rand() % 9 ;   // Entier alÈatoire enre 1 et 9 et randomise le'emplacement des 0
- int j = rand() % 9 ;
-
-if (grille[i][j] != 0) {
-    grille[i][j] = 0;
-    k++;  // Si les cordonnÈes du tableau ne sont pas = ‡ 0 alors on vide le tableau et on Èxecute cette boucle jusqu'a ce qu'on atteigne  nmbrede0
-                    }
-                    }
-                                            }
