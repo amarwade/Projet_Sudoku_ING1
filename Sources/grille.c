@@ -121,24 +121,17 @@ int blocValide(int grille[9][9], int debutLigne, int debutColonne){
 }
 
 void casemodifiable(int grilleJoueur[9][9], int ligne, int colonne, int valeur){
-
-
-
-
-
-
    if (grilleJoueur[ligne - 1][colonne - 1] == 0 ){
-                        grilleJoueur[ligne - 1][colonne - 1] = valeur;
-                        }
-                        else if (grilleJoueur[ligne - 1][colonne - 1] != 0) {
-                            COORD position;
-                            HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
-                             position.X = 60;
-                                position.Y = 23;
-                            SetConsoleCursorPosition(hConsole, position);
-                        printf("<<Cette case n'est pas modifiable>>");
-                        getchar();
-                        getchar(); /*Sinon le message passe trop vite */
-                        }
+      grilleJoueur[ligne - 1][colonne - 1] = valeur;
+    }else if (grilleJoueur[ligne - 1][colonne - 1] != 0) {
+        COORD position;
+        HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
+        position.X = 60;
+        position.Y = 23;
+        SetConsoleCursorPosition(hConsole, position);
+        printf("<<Cette case n'est pas modifiable>>");
+        getchar();
+        getchar(); /*Sinon le message passe trop vite */
+    }                  
 
 }

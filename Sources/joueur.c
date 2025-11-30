@@ -10,8 +10,7 @@ void jouer(){
     int grilleComplet[9][9];
     int grilleDepart[9][9];
     int grilleJoueur[9][9];
-   /* int indexCase; */
-
+    int continuer = 1;
     HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
 
     do {
@@ -21,101 +20,71 @@ void jouer(){
         while (getchar() != '\n'); // vider le buffer si nécessaire
 
         switch(choix) {
-
+            
             case 1:
                 afficherNiveauxDifficulte();
                 niveau = choixNiveauDifficulte();      //Choisir le niveau de difficulté
 
                 switch (niveau) {
+                    //NIVEAU FACILE
                     case 1:
                         chargerGrilleComplete(grilleComplet, "grilleComplete.txt");
                         genererGrilleDepart(grilleComplet, grilleDepart, 40); // facile : 40 cases vides
                         copierDansGrilleJoueur(grilleDepart, grilleJoueur);
-                        afficherGrille(grilleJoueur);
-                       /* indexCase = demandeLigneColonne(); */
-                         int continuer = 1; /* On a pas besoin de redefinir cette variable dans case 2 et 3 */
                         do {
-                        afficherGrille(grilleJoueur);
-                        int ligne, colonne, valeur;
-                        ligne = choixLigne();
-                        colonne = choixcolonne();
-                        valeur = modifiervaleur();
+                            afficherGrille(grilleJoueur);
+                            int ligne, colonne, valeur;
+                            ligne = choixLigne();
+                            colonne = choixcolonne();
+                            valeur = modifiervaleur();
+                            if (valeur == 10){
+                                continuer = 0;
+                                break;
+                            } 
 
-
-                        if (ligne == 10 || valeur == 10 || colonne == 10){
-                            continuer = 0;
-                            break;
-                        } /* Boucle tant qu'on a pas tapé 10 dans une des lignes */
-
-                        casemodifiable(grilleJoueur, ligne, colonne, valeur);
-
-
-                        afficherGrille(grilleJoueur);
-                        }
-                         while (continuer);
-
-
-
-
+                            casemodifiable(grilleJoueur, ligne, colonne, valeur);
+                            
+                        }while (continuer);
                         break;
 
+                    //NIVEAU MOYEN
                     case 2:
                         chargerGrilleComplete(grilleComplet, "grilleComplete.txt");
                         genererGrilleDepart(grilleComplet, grilleDepart, 50); // moyen : 50 cases vides
                         copierDansGrilleJoueur(grilleDepart, grilleJoueur);
-                        afficherGrille(grilleJoueur);
-                       /* indexCase = demandeLigneColonne(); */
-
                         do {
-                        afficherGrille(grilleJoueur);
-                        int ligne, colonne, valeur;
-                        ligne = choixLigne();
-                        colonne = choixcolonne();
-                        valeur = modifiervaleur();
+                            afficherGrille(grilleJoueur);
+                            int ligne, colonne, valeur;
+                            ligne = choixLigne();
+                            colonne = choixcolonne();
+                            valeur = modifiervaleur();
+                            if (ligne == 10 || valeur == 10 || colonne == 10){
+                                continuer = 0;
+                                break;
+                            }
 
-
-                        if (ligne == 10 || valeur == 10 || colonne == 10){
-                            continuer = 0;
-                            break;
-                        }
-
-                       casemodifiable(grilleJoueur, ligne, colonne, valeur);
-
-                        afficherGrille(grilleJoueur);
-                        }
-                         while (continuer);
-
-
+                            casemodifiable(grilleJoueur, ligne, colonne, valeur);
+                        }while (continuer);
                         break;
 
+                    //NIVEAU DIFFICILE
                     case 3:
                         chargerGrilleComplete(grilleComplet, "grilleComplete.txt");
                         genererGrilleDepart(grilleComplet, grilleDepart, 60); // difficile : 60 cases vides
                         copierDansGrilleJoueur(grilleDepart, grilleJoueur);
-                        afficherGrille(grilleJoueur);
-                        afficherGrille(grilleJoueur);
-                        /*indexCase = demandeLigneColonne();*/
-
                         do {
-                        afficherGrille(grilleJoueur);
-                        int ligne, colonne, valeur;
-                        ligne = choixLigne();
-                        colonne = choixcolonne();
-                        valeur = modifiervaleur();
+                            afficherGrille(grilleJoueur);
+                            int ligne, colonne, valeur;
+                            ligne = choixLigne();
+                            colonne = choixcolonne();
+                            valeur = modifiervaleur();
+                            if (ligne == 10 || valeur == 10 || colonne == 10){
+                                continuer = 0;
+                                break;
+                            }
 
-
-                        if (ligne == 10 || valeur == 10 || colonne == 10){
-                            continuer = 0;
-                            break;
-                        }
-
-                       casemodifiable(grilleJoueur, ligne, colonne, valeur);
-
-                        afficherGrille(grilleJoueur);
-                        }
-                         while (continuer);
-
-
+                            casemodifiable(grilleJoueur, ligne, colonne, valeur);
+                        }while (continuer);
                         break;
 
                     case 4:
@@ -129,7 +98,7 @@ void jouer(){
                 break;
 
             case 4:
-                // Remettre la couleur par défaut
+                // Remettre la couleur par défaut et quitter
                 SetConsoleTextAttribute(hConsole, FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_BLUE);
                 quitterJeu();
                 break;
