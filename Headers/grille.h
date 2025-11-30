@@ -13,3 +13,5 @@ int blocValide(int grille[9][9], int debutLigne, int debutColonne);
 
 void genererGrilleDepart(int grilleComplete[9][9], int grilleDepart[9][9], int nbCasesAVider);
 
+void casemodifiable();
+
