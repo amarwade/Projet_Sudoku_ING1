@@ -1,5 +1,7 @@
 #include "../Headers/grille.h"
 #include "../Headers/menu.h"
+#include "../Headers/saisie.h"
+#include <windows.h>
 
 void copierDansGrilleJoueur(int grilleDepart[9][9], int grilleJoueur[9][9]) {
     for (int i = 0; i < 9; i++) {
@@ -36,7 +38,7 @@ void genererGrilleDepart(int grilleComplete[9][9], int grilleDepart[9][9], int n
         int ligne = rand() % 9;
         int colonne = rand() % 9;
 
-        if (grilleDepart[ligne][colonne] != 0) { 
+        if (grilleDepart[ligne][colonne] != 0) {
             grilleDepart[ligne][colonne] = 0;   // on vide la case
             count++;
         }
@@ -77,7 +79,7 @@ int ligneValide(int grille[9][9], int ligne){
         if(chiffreVu[n] == 1){
             return 0;
         }
-        //apres chaque verification on met à 1 dans le tableau pour dire qu'on a deja verifié ce chiffre 
+        //apres chaque verification on met à 1 dans le tableau pour dire qu'on a deja verifié ce chiffre
         chiffreVu[n] = 1;
     }
     return 1;
@@ -90,11 +92,11 @@ int colonneValide(int grille[9][9], int colonne){
         if(n < 1 || n > 9){
             return 0;
         }
-        //si on a deja vu le chiffre 
+        //si on a deja vu le chiffre
         if(chiffreVu[n] == 1){
             return 0;
         }
-        //apres chaque verification on met à 1 dans le tableau chiffreVu pour dire qu'on a deja verifié ce chiffre 
+        //apres chaque verification on met à 1 dans le tableau chiffreVu pour dire qu'on a deja verifié ce chiffre
         chiffreVu[n] = 1;
     }
     return 1;
@@ -113,7 +115,30 @@ int blocValide(int grille[9][9], int debutLigne, int debutColonne){
                 return 0;
             }
             chiffreVu[n] = 1;
-        }  
+        }
     }
     return 1;
+}
+
+void casemodifiable(int grilleJoueur[9][9], int ligne, int colonne, int valeur){
+
+
+
+
+
+
+   if (grilleJoueur[ligne - 1][colonne - 1] == 0 ){
+                        grilleJoueur[ligne - 1][colonne - 1] = valeur;
+                        }
+                        else if (grilleJoueur[ligne - 1][colonne - 1] != 0) {
+                            COORD position;
+                            HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
+                             position.X = 60;
+                                position.Y = 23;
+                            SetConsoleCursorPosition(hConsole, position);
+                        printf("<<Cette case n'est pas modifiable>>");
+                        getchar();
+                        getchar(); /*Sinon le message passe trop vite */
+                        }
+
 }
