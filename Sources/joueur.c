@@ -12,6 +12,7 @@ void jouer(){
     int grilleJoueur[9][9];
     int continuer = 1;
     HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
+    
 
     do {
         SetConsoleTextAttribute(hConsole, FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_INTENSITY);
@@ -43,7 +44,10 @@ void jouer(){
                             } 
 
                             casemodifiable(grilleJoueur, ligne, colonne, valeur);
-                            
+                            if (verifierFinPartie(grilleJoueur)) {
+                                continuer = 0;
+                            }
+
                         }while (continuer);
                         break;
 
@@ -64,6 +68,9 @@ void jouer(){
                             }
 
                             casemodifiable(grilleJoueur, ligne, colonne, valeur);
+                            if (verifierFinPartie(grilleJoueur)) {
+                                continuer = 0;
+                            }
                         }while (continuer);
                         break;
 
@@ -84,6 +91,9 @@ void jouer(){
                             }
 
                             casemodifiable(grilleJoueur, ligne, colonne, valeur);
+                            if (verifierFinPartie(grilleJoueur)) {
+                                continuer = 0;
+                            }
                         }while (continuer);
                         break;
 
@@ -105,4 +115,22 @@ void jouer(){
         }
 
     } while (choix != 4);
+}
+int verifierFinPartie(int grilleJoueur[9][9]){
+    if(!verifierGrilleComplete(grilleJoueur)){
+        return 0; // pas encore fini
+    }
+
+    afficherGrille(grilleJoueur);
+    if(grilleValide(grilleJoueur)){
+        printf("\n Felicitations ! vous avez rempli toute la grille correctement!\n");
+    }else{
+        printf("\nLa grille est complete, mais elle contient des erreurs.\n");
+    }
+
+    printf("\n Appuyez sur une touche pour revenir au menu...\n");
+    getchar();
+    getchar();
+
+    return 1;
 }
