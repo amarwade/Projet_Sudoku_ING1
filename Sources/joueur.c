@@ -12,7 +12,7 @@ void jouer(){
     int grilleJoueur[9][9];
     int continuer = 1;
     HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
-    
+
 
     do {
         SetConsoleTextAttribute(hConsole, FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_INTENSITY);
@@ -44,9 +44,6 @@ void jouer(){
                             } 
 
                             casemodifiable(grilleJoueur, ligne, colonne, valeur);
-                            if (verifierFinPartie(grilleJoueur)) {
-                                continuer = 0;
-                            }
 
                         }while (continuer);
                         break;
@@ -68,9 +65,6 @@ void jouer(){
                             }
 
                             casemodifiable(grilleJoueur, ligne, colonne, valeur);
-                            if (verifierFinPartie(grilleJoueur)) {
-                                continuer = 0;
-                            }
                         }while (continuer);
                         break;
 
@@ -91,9 +85,6 @@ void jouer(){
                             }
 
                             casemodifiable(grilleJoueur, ligne, colonne, valeur);
-                            if (verifierFinPartie(grilleJoueur)) {
-                                continuer = 0;
-                            }
                         }while (continuer);
                         break;
 
