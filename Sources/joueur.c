@@ -44,7 +44,12 @@ void jouer(){
                             } 
 
                             casemodifiable(grilleJoueur, ligne, colonne, valeur);
-
+                            if (verifierFinPartie(grilleJoueur))
+                            {
+                                continuer = 0;
+                                break;
+                            }
+                            
                         }while (continuer);
                         break;
 
@@ -65,6 +70,10 @@ void jouer(){
                             }
 
                             casemodifiable(grilleJoueur, ligne, colonne, valeur);
+                            if(verifierFinPartie(grilleJoueur)){
+                                continuer = 0;
+                                break;
+                            }
                         }while (continuer);
                         break;
 
@@ -85,6 +94,11 @@ void jouer(){
                             }
 
                             casemodifiable(grilleJoueur, ligne, colonne, valeur);
+                            if (verifierFinPartie(grilleJoueur))
+                            {
+                                continuer = 0;
+                                break;
+                            }
                         }while (continuer);
                         break;
 
@@ -120,7 +134,7 @@ int verifierFinPartie(int grilleJoueur[9][9]){
     }
 
     printf("\n Appuyez sur une touche pour revenir au menu...\n");
-    getchar();
+    while(getchar() != '\n');
     getchar();
 
     return 1;
