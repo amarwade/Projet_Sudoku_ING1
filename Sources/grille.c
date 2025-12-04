@@ -83,7 +83,7 @@ void casemodifiable(int grilleJoueur[9][9], int ligne, int colonne, int valeur){
 
 }
 int ligneValide(int grille[9][9], int ligne){
-    int chiffreVu[9] = {0};
+    int chiffreVu[10] = {0};
     for(int i=0; i<9; i++){
         int n = grille[ligne][i];
         //verifier si chiffre valide
@@ -100,7 +100,7 @@ int ligneValide(int grille[9][9], int ligne){
     return 1;
 }
 int colonneValide(int grille[9][9], int colonne){
-    int chiffreVu[9] = {0};
+    int chiffreVu[10] = {0};
     for(int i=0; i<9; i++){
         int n = grille[i][colonne];
         //verifier si chiffre valide
@@ -118,7 +118,7 @@ int colonneValide(int grille[9][9], int colonne){
 }
 
 int blocValide(int grille[9][9], int debutLigne, int debutColonne){
-    int chiffreVu[9] = {0};
+    int chiffreVu[10] = {0};
     for(int ligne=0; ligne < 3; ligne++){
         for (int colonne  = 0; colonne < 3; colonne++)
         {
