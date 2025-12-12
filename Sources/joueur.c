@@ -29,77 +29,17 @@ void jouer(){
                 switch (niveau) {
                     //NIVEAU FACILE
                     case 1:
-                        chargerGrilleComplete(grilleComplet, "grilleComplete.txt");
-                        genererGrilleDepart(grilleComplet, grilleDepart, 40); // facile : 40 cases vides
-                        copierDansGrilleJoueur(grilleDepart, grilleJoueur);
-                        do {
-                            afficherGrille(grilleJoueur);
-                            int ligne, colonne, valeur;
-                            ligne = choixLigne();
-                            colonne = choixcolonne();
-                            valeur = modifiervaleur();
-                            if (valeur == 10){
-                                continuer = 0;
-                                break;
-                            } 
-
-                            casemodifiable(grilleJoueur, ligne, colonne, valeur);
-                            if (verifierFinPartie(grilleJoueur))
-                            {
-                                continuer = 0;
-                                break;
-                            }
-                            
-                        }while (continuer);
+                        jouerNiveau(grilleComplet, grilleDepart, grilleJoueur, &continuer, 30);
                         break;
 
                     //NIVEAU MOYEN
                     case 2:
-                        chargerGrilleComplete(grilleComplet, "grilleComplete.txt");
-                        genererGrilleDepart(grilleComplet, grilleDepart, 50); // moyen : 50 cases vides
-                        copierDansGrilleJoueur(grilleDepart, grilleJoueur);
-                        do {
-                            afficherGrille(grilleJoueur);
-                            int ligne, colonne, valeur;
-                            ligne = choixLigne();
-                            colonne = choixcolonne();
-                            valeur = modifiervaleur();
-                            if (ligne == 10 || valeur == 10 || colonne == 10){
-                                continuer = 0;
-                                break;
-                            }
-
-                            casemodifiable(grilleJoueur, ligne, colonne, valeur);
-                            if(verifierFinPartie(grilleJoueur)){
-                                continuer = 0;
-                                break;
-                            }
-                        }while (continuer);
+                        jouerNiveau(grilleComplet, grilleDepart, grilleJoueur, &continuer, 40);
                         break;
 
                     //NIVEAU DIFFICILE
                     case 3:
-                        chargerGrilleComplete(grilleComplet, "grilleComplete.txt");
-                        genererGrilleDepart(grilleComplet, grilleDepart, 60); // difficile : 60 cases vides
-                        copierDansGrilleJoueur(grilleDepart, grilleJoueur);
-                        do {
-                            afficherGrille(grilleJoueur);
-                            int ligne, colonne, valeur;
-                            ligne = choixLigne();
-                            colonne = choixcolonne();
-                            valeur = modifiervaleur();
-                            if (ligne == 10 || valeur == 10 || colonne == 10){
-                                continuer = 0;
-                                break;
-                            }
-
-                            casemodifiable(grilleJoueur, ligne, colonne, valeur);
-                            if (verifierFinPartie(grilleJoueur))
-                            {
-                                continuer = 0;
-                                break;
-                            }
-                        }while (continuer);
+                        jouerNiveau(grilleComplet, grilleDepart, grilleJoueur, &continuer, 50);
                         break;
 
                     case 4:
@@ -107,6 +47,9 @@ void jouer(){
                         break;
                 }
                 break;
+
+            case 2:
+                //charger une partie sauvegardée
 
             case 3:
                 afficherAide();
@@ -121,6 +64,7 @@ void jouer(){
 
     } while (choix != 4);
 }
+
 int verifierFinPartie(int grilleJoueur[9][9]){
     if(!verifierGrilleComplete(grilleJoueur)){
         return 0; // pas encore fini
@@ -138,4 +82,85 @@ int verifierFinPartie(int grilleJoueur[9][9]){
     getchar();
 
     return 1;
+}
+
+int demanderSauvegarde(){
+    COORD position;
+    char reponse;
+    printf("\n==============================================================================\n");
+    printf("\n**                       Sauvegarde de la partie                            **\n");
+    printf("**      Voulez-vous sauvegarder votre partie avant de quitter ? (O/N) :     **\n");
+    printf("\n==============================================================================\n");
+    printf("\n                                  << >>                                       \n");
+    position.X = 36;
+    position.Y = 8;
+    SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), position);
+    scanf(" %c", &reponse);
+    reponse = toupper(reponse);
+    while (reponse != 'O' && reponse != 'N') {
+        printf("\n==> Reponse invalide. Veuillez entrer 'O' pour Oui ou 'N' pour Non : ");
+        SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), position);
+        scanf(" %c", &reponse);
+        reponse = toupper(reponse);
+    }
+    return (reponse == 'O'); // Retourne 1 si oui, 0 si non
+}
+
+void sauvegarderGrilleJoueur(int grille[9][9], const char *nomFichier) {
+    FILE *fichier = fopen(nomFichier, "w"); // Ouverture en écriture
+
+    if (fichier == NULL) {
+        printf("Erreur : Impossible d'ouvrir le fichier %s\n", nomFichier);
+        return;
+    }
+
+    // Écriture de la grille dans le fichier
+    for (int i = 0; i < 9; i++) {
+        for (int j = 0; j < 9; j++) {
+            fprintf(fichier, "%d", grille[i][j]);
+
+            if (j < 8) {
+                fprintf(fichier, " "); // espace entre les valeurs
+            }
+        }
+        fprintf(fichier, "\n"); // nouvelle ligne après chaque rangée
+    }
+
+    fclose(fichier);
+
+    printf("\n>>> La partie a ete sauvegardee. Tu peux le continuer en allant sur la menu principale. \n" );
+
+    // Attendre que l'utilisateur appuie sur une touche
+    printf("Appuyez sur une touche pour aller au menu principal ...\n");
+    while (getchar() != '\n');
+    getchar();  
+
+}
+
+void jouerNiveau(int grilleComplet[9][9], int grilleDepart[9][9], int grilleJoueur[9][9], int *continuer, int nbreCasesAVider) {
+    chargerGrilleComplete(grilleComplet, "grilleComplete.txt");
+    genererGrilleDepart(grilleComplet, grilleDepart, nbreCasesAVider);
+    copierDansGrilleJoueur(grilleDepart, grilleJoueur);
+    do {
+        afficherGrille(grilleJoueur);
+        int ligne, colonne, valeur;
+        ligne = choixLigne();
+        colonne = choixcolonne();
+        valeur = modifiervaleur();
+        if (valeur == 10){
+            nettoyerEcran();
+            if (demanderSauvegarde()) {
+                sauvegarderGrilleJoueur(grilleJoueur, "sauvegardePartie.txt");
+            }
+            break;
+        } 
+
+        casemodifiable(grilleJoueur, ligne, colonne, valeur);
+        if (verifierFinPartie(grilleJoueur))
+        {
+            continuer = 0;
+            break;
+        }
+                            
+    }while (continuer);
 }
