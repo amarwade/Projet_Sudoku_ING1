@@ -67,8 +67,23 @@ void afficherGrille(int grille[9][9]){
     printf("-------------------------\n");
     printf("\n");
 }
+void casemodifiable(int grilleJoueur[9][9], int ligne, int colonne, int valeur){
+   if (grilleJoueur[ligne - 1][colonne - 1] == 0 ){
+      grilleJoueur[ligne - 1][colonne - 1] = valeur;
+    }else if (grilleJoueur[ligne - 1][colonne - 1] != 0) {
+        COORD position;
+        HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
+        position.X = 60;
+        position.Y = 23;
+        SetConsoleCursorPosition(hConsole, position);
+        printf("<<Cette case n'est pas modifiable>>");
+        getchar();
+        getchar(); /*Sinon le message passe trop vite */
+    }                  
+
+}
 int ligneValide(int grille[9][9], int ligne){
-    int chiffreVu[9] = {0};
+    int chiffreVu[10] = {0};
     for(int i=0; i<9; i++){
         int n = grille[ligne][i];
         //verifier si chiffre valide
@@ -85,9 +100,9 @@ int ligneValide(int grille[9][9], int ligne){
     return 1;
 }
 int colonneValide(int grille[9][9], int colonne){
-    int chiffreVu[9] = {0};
+    int chiffreVu[10] = {0};
     for(int i=0; i<9; i++){
-        int n = grille[colonne][i];
+        int n = grille[i][colonne];
         //verifier si chiffre valide
         if(n < 1 || n > 9){
             return 0;
@@ -103,7 +118,7 @@ int colonneValide(int grille[9][9], int colonne){
 }
 
 int blocValide(int grille[9][9], int debutLigne, int debutColonne){
-    int chiffreVu[9] = {0};
+    int chiffreVu[10] = {0};
     for(int ligne=0; ligne < 3; ligne++){
         for (int colonne  = 0; colonne < 3; colonne++)
         {
@@ -120,25 +135,28 @@ int blocValide(int grille[9][9], int debutLigne, int debutColonne){
     return 1;
 }
 
-void casemodifiable(int grilleJoueur[9][9], int ligne, int colonne, int valeur){
 
-
-
-
-
-
-   if (grilleJoueur[ligne - 1][colonne - 1] == 0 ){
-                        grilleJoueur[ligne - 1][colonne - 1] = valeur;
-                        }
-                        else if (grilleJoueur[ligne - 1][colonne - 1] != 0) {
-                            COORD position;
-                            HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
-                             position.X = 60;
-                                position.Y = 23;
-                            SetConsoleCursorPosition(hConsole, position);
-                        printf("<<Cette case n'est pas modifiable>>");
-                        getchar();
-                        getchar(); /*Sinon le message passe trop vite */
-                        }
-
+bool grilleValide(int grille[9][9]){
+    for (int ligne = 0; ligne < 9; ligne++)
+    {
+        if(!ligneValide(grille, ligne)) return false;
+    }
+    for (int colonne = 0; colonne < 9; colonne++)
+    {
+        if(!colonneValide(grille, colonne)) return false;
+    }
+    for (int r = 0; r < 9; r += 3) {
+        for (int c = 0; c < 9; c += 3) {
+            if (!blocValide(grille, r, c)) return false;
+        }
+    }
+    return true;
+}
+bool verifierGrilleComplete(int grille[9][9]) {
+    for (int ligne = 0; ligne < 9; ligne++) {
+        for (int colonne = 0; colonne < 9; colonne++) {
+            if (grille[ligne][colonne] == 0) return false;
+        }
+    }
+    return true;
 }
