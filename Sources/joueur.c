@@ -49,7 +49,9 @@ void jouer(){
                 break;
 
             case 2:
+                verifierexistencesauvegarde();
                 //charger une partie sauvegardée
+                break;
 
             case 3:
                 afficherAide();
@@ -161,6 +163,31 @@ void jouerNiveau(int grilleComplet[9][9], int grilleDepart[9][9], int grilleJoue
             continuer = 0;
             break;
         }
-                            
+
     }while (continuer);
 }
+
+
+void verifierexistencesauvegarde(){
+nettoyerEcran();
+const char *nomFichier = "sauvegardePartie.txt";
+FILE *fichier = fopen(nomFichier, "r"); // Ouverture en lecture only
+
+if (fichier == NULL) {
+        printf("La sauvegarde n'existe pas\n");
+
+            printf("\n");
+
+
+        printf("Appuyez sur une touche pour aller au menu principal ...\n");
+            while (getchar() != '\n');
+            getchar();
+
+        return;
+    }
+
+
+}
+
+
+
