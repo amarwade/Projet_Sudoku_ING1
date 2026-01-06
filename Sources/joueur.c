@@ -197,9 +197,7 @@ void chargerGrilleDepuisFichier(int grille[9][9], const char *fichier){
             fscanf(f, "%d", &grille[i][j]); 
         }
     }
-
-    fclose(f);
-     
+    fclose(f);  
 }
 
 void jouerSauvegarde(int grilleJoueur[9][9], int continuer){
