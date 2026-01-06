@@ -67,6 +67,7 @@ void afficherGrille(int grille[9][9]){
     printf("-------------------------\n");
     printf("\n");
 }
+
 void casemodifiable(int grilleJoueur[9][9], int ligne, int colonne, int valeur){
    if (grilleJoueur[ligne - 1][colonne - 1] == 0 ){
       grilleJoueur[ligne - 1][colonne - 1] = valeur;
@@ -82,6 +83,7 @@ void casemodifiable(int grilleJoueur[9][9], int ligne, int colonne, int valeur){
     }                  
 
 }
+
 int ligneValide(int grille[9][9], int ligne){
     int chiffreVu[10] = {0};
     for(int i=0; i<9; i++){
@@ -99,6 +101,7 @@ int ligneValide(int grille[9][9], int ligne){
     }
     return 1;
 }
+
 int colonneValide(int grille[9][9], int colonne){
     int chiffreVu[10] = {0};
     for(int i=0; i<9; i++){
@@ -136,7 +139,7 @@ int blocValide(int grille[9][9], int debutLigne, int debutColonne){
 }
 
 
-bool grilleValide(int grille[9][9]){
+bool grilleValide(int grille[9][9]){ // Vérifie si la grille joueur est valide
     for (int ligne = 0; ligne < 9; ligne++)
     {
         if(!ligneValide(grille, ligne)) return false;
@@ -152,7 +155,7 @@ bool grilleValide(int grille[9][9]){
     }
     return true;
 }
-bool verifierGrilleComplete(int grille[9][9]) {
+bool verifierGrilleComplete(int grille[9][9]) { // Vérifie si la grille joueurest complètement remplie
     for (int ligne = 0; ligne < 9; ligne++) {
         for (int colonne = 0; colonne < 9; colonne++) {
             if (grille[ligne][colonne] == 0) return false;
