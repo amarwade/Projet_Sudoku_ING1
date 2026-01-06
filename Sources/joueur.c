@@ -21,7 +21,7 @@ void jouer(){
         while (getchar() != '\n'); // vider le buffer si nécessaire
 
         switch(choix) {
-            
+
             case 1:
                 afficherNiveauxDifficulte();
                 niveau = choixNiveauDifficulte();      //Choisir le niveau de difficulté
@@ -135,7 +135,7 @@ void sauvegarderGrilleJoueur(int grille[9][9], const char *nomFichier) {
     // Attendre que l'utilisateur appuie sur une touche
     printf("Appuyez sur une touche pour aller au menu principal ...\n");
     while (getchar() != '\n');
-    getchar();  
+    getchar();
 
 }
 
@@ -155,7 +155,7 @@ void jouerNiveau(int grilleComplet[9][9], int grilleDepart[9][9], int grilleJoue
                 sauvegarderGrilleJoueur(grilleJoueur, "sauvegardePartie.txt");
             }
             break;
-        } 
+        }
 
         casemodifiable(grilleJoueur, ligne, colonne, valeur);
         if (verifierFinPartie(grilleJoueur))
@@ -177,6 +177,13 @@ if (fichier == NULL) {
         printf("La sauvegarde n'existe pas\n");
 
             printf("\n");
+}
+
+int c = fgetc(fichier);
+if (c == EOF) {
+   printf("le fichier est vide");
+    printf("\n");
+   }
 
 
         printf("Appuyez sur une touche pour aller au menu principal ...\n");
@@ -184,10 +191,11 @@ if (fichier == NULL) {
             getchar();
 
         return;
+
+
     }
 
 
-}
 
 
 
