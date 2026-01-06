@@ -4,7 +4,7 @@
 #include "../Headers/saisie.h"
 #include <windows.h> // Pour les couleurs sur Windows
 
-void jouer(){
+void jouer(){ // Fonction principale de jeu
     int choix;
     int niveau;
     int grilleComplet[9][9];
@@ -21,7 +21,6 @@ void jouer(){
         while (getchar() != '\n'); // vider le buffer si nécessaire
 
         switch(choix) {
-
             case 1:
                 afficherNiveauxDifficulte();
                 niveau = choixNiveauDifficulte();      //Choisir le niveau de difficulté
@@ -66,7 +65,7 @@ void jouer(){
     } while (choix != 4);
 }
 
-int verifierFinPartie(int grilleJoueur[9][9]){
+int verifierFinPartie(int grilleJoueur[9][9]){ // Verifie si la grille est complete et correcte
     if(!verifierGrilleComplete(grilleJoueur)){
         return 0; // pas encore fini
     }
@@ -85,7 +84,7 @@ int verifierFinPartie(int grilleJoueur[9][9]){
     return 1;
 }
 
-int demanderSauvegarde(){
+int demanderSauvegarde(){ // Demande à l'utilisateur s'il veut sauvegarder avant de quitter
     COORD position;
     char reponse;
     printf("\n==============================================================================\n");
@@ -107,7 +106,7 @@ int demanderSauvegarde(){
     return (reponse == 'O'); // Retourne 1 si oui, 0 si non
 }
 
-void sauvegarderGrilleJoueur(int grille[9][9], const char *nomFichier) {
+void sauvegarderGrilleJoueur(int grille[9][9], const char *nomFichier) { // Sauvegarde la grille du joueur dans un fichier
     FILE *fichier = fopen(nomFichier, "w"); // Ouverture en écriture
 
     if (fichier == NULL) {
@@ -138,7 +137,7 @@ void sauvegarderGrilleJoueur(int grille[9][9], const char *nomFichier) {
 
 }
 
-void jouerNiveau(int grilleComplet[9][9], int grilleDepart[9][9], int grilleJoueur[9][9], int *continuer, int nbreCasesAVider) {
+void jouerNiveau(int grilleComplet[9][9], int grilleDepart[9][9], int grilleJoueur[9][9], int *continuer, int nbreCasesAVider) { 
     chargerGrilleComplete(grilleComplet, "grilleComplete.txt");
     genererGrilleDepart(grilleComplet, grilleDepart, nbreCasesAVider);
     copierDansGrilleJoueur(grilleDepart, grilleJoueur);
@@ -148,7 +147,7 @@ void jouerNiveau(int grilleComplet[9][9], int grilleDepart[9][9], int grilleJoue
         ligne = choixLigne();
         colonne = choixcolonne();
         valeur = modifiervaleur();
-        if (valeur == 10){
+        if (valeur == 10){ //10 est le code pour sauvegarder et quitter
             nettoyerEcran();
             if (demanderSauvegarde()) {
                 sauvegarderGrilleJoueur(grilleJoueur, "sauvegardePartie.txt");
@@ -167,29 +166,32 @@ void jouerNiveau(int grilleComplet[9][9], int grilleDepart[9][9], int grilleJoue
 }
 
 
-int verifierexistencesauvegarde(){
-const char *nomFichier;
-FILE *fichier = fopen(nomFichier, "r"); 
+int verifierexistencesauvegarde(){ //renvoie 1 si la sauvegarde existe et n'est pas vide, sinon 0
+    const char *nomFichier = "sauvegardePartie.txt";
+    FILE *fichier = fopen(nomFichier, "r"); 
 
-if (fichier == NULL) {
+    if (fichier == NULL) {
         printf("La sauvegarde n'existe pas\n");
+        return 0;
+    }
 
-            printf("\n");
+    int c = fgetc(fichier); // Lire un caractère du fichier
+    if (c == EOF) { // Vérifier si le fichier est vide
+        nettoyerEcran();
+        printf("il n'y a pas de sauvegarde disponible.\n");
+        printf("\n");
+        printf("Appuyez sur une touche pour aller au menu principal ...\n");
+        while (getchar() != '\n');
+
+        fclose(fichier);
+        return 0;
+    }
+
+    fclose(fichier);
+
+    return 1;
 }
 
-int c = fgetc(fichier);
-if (c == EOF) {
-   printf("le fichier est vide");
-    printf("\n");
-   }
-
-
-        printf("Appuyez sur une touche pour aller au menu principal ...\n");
-            while (getchar() != '\n');
-            getchar();
-
-        return 1;
-    }
 void chargerGrilleDepuisFichier(int grille[9][9], const char *fichier) {
     FILE *f = fopen(fichier, "r");
     if (!f) {
@@ -205,31 +207,34 @@ void chargerGrilleDepuisFichier(int grille[9][9], const char *fichier) {
 
     fclose(f);
 }
-void jouerSauvegarde(int grilleJoueur[9][9], int Continuer) {
-    int continuer;
-    chargerGrilleDepuisFichier(grilleJoueur, "sauvegardePartie.txt");
-    do {
-        afficherGrille(grilleJoueur);
-        int ligne, colonne, valeur;
-        ligne = choixLigne();
-        colonne = choixcolonne();
-        valeur = modifiervaleur();
-        if (valeur == 10){
-            nettoyerEcran();
-            if (demanderSauvegarde()) {
-                sauvegarderGrilleJoueur(grilleJoueur, "sauvegardePartie.txt");
+
+void jouerSauvegarde(int grilleJoueur[9][9], int continuer) { //verifierexistencesauvegarde() doit etre appele avant
+    if (verifierexistencesauvegarde()==1) //si la sauvegarde existe et n'est pas vide
+    {
+        chargerGrilleDepuisFichier(grilleJoueur, "sauvegardePartie.txt");
+        do {
+            afficherGrille(grilleJoueur);
+            int ligne, colonne, valeur;
+            ligne = choixLigne();
+            colonne = choixcolonne();
+            valeur = modifiervaleur();
+            if (valeur == 10){
+                nettoyerEcran();
+                if (demanderSauvegarde()) {
+                    sauvegarderGrilleJoueur(grilleJoueur, "sauvegardePartie.txt");
+                }
+                break;
             }
-            break;
-        }
 
-        casemodifiable(grilleJoueur, ligne, colonne, valeur);
-        if (verifierFinPartie(grilleJoueur))
-        {
-            continuer = 0;
-            break;
-        }
+            casemodifiable(grilleJoueur, ligne, colonne, valeur);
+            if (verifierFinPartie(grilleJoueur))
+            {
+                continuer = 0;
+                break;
+            }
 
-    }while (continuer);
+        }while (continuer);
+    }
 }
 
 
