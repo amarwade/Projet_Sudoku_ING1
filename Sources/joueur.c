@@ -25,7 +25,7 @@ void jouer(){ // Fonction principale de jeu
                 switch (niveau) {
                     //NIVEAU FACILE
                     case 1:
-                        jouerNiveau(grilleComplet, grilleDepart, grilleJoueur, &continuer, 3);
+                        jouerNiveau(grilleComplet, grilleDepart, grilleJoueur, &continuer, 1);
                         break;
 
                     //NIVEAU MOYEN
@@ -247,9 +247,9 @@ int verifierFinPartie(int grilleJoueur[9][9]){ // Verifie si la grille est compl
 
     afficherGrille(grilleJoueur);
     if(grilleValide(grilleJoueur)){
-        printf("\n Felicitations ! vous avez rempli toute la grille correctement!\n");
+        printf("\n\n\n\n\n\n Felicitations ! vous avez rempli toute la grille correctement!\n");
     }else{
-        printf("\nLa grille est complete, mais elle contient des erreurs.\n");
+        printf("\n\n\n\n\n\n La grille est complete, mais elle contient des erreurs.\n");
     }
 
     printf("\n Appuyez sur une touche pour revenir au menu...\n");
