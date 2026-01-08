@@ -11,8 +11,6 @@ void jouer(){ // Fonction principale de jeu
     int grilleDepart[9][9];
     int grilleJoueur[9][9];
     int continuer = 1;
-    HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
-
 
     do {
         afficherMenuPrincipal();
@@ -27,7 +25,7 @@ void jouer(){ // Fonction principale de jeu
                 switch (niveau) {
                     //NIVEAU FACILE
                     case 1:
-                        jouerNiveau(grilleComplet, grilleDepart, grilleJoueur, &continuer, 30);
+                        jouerNiveau(grilleComplet, grilleDepart, grilleJoueur, &continuer, 3);
                         break;
 
                     //NIVEAU MOYEN
@@ -62,7 +60,7 @@ void jouer(){ // Fonction principale de jeu
     } while (choix != 4);
 }
 
-void jouerNiveau(int grilleComplet[9][9], int grilleDepart[9][9], int grilleJoueur[9][9], int *continuer, int nbreCasesAVider) { 
+void jouerNiveau(int grilleComplet[9][9], int grilleDepart[9][9], int grilleJoueur[9][9], int *continuer, int nbreCasesAVider) {
     chargerGrilleComplete(grilleComplet, "grilleComplete.txt");
     genererGrilleDepart(grilleComplet, grilleDepart, nbreCasesAVider);
     copierDansGrilleJoueur(grilleDepart, grilleJoueur);
@@ -75,7 +73,7 @@ void jouerNiveau(int grilleComplet[9][9], int grilleDepart[9][9], int grilleJoue
             quitterPartieAvecSauvegarde(ligne, grilleJoueur);
             break;
         }
-         
+
         colonne = choixcolonne();
         if (colonne == 10)
         {
@@ -162,7 +160,7 @@ void sauvegarderGrilleJoueur(int grille[9][9], const char *nomFichier) { // Sauv
 
 int verifierexistencesauvegarde(){ //renvoie 1 si la sauvegarde existe et n'est pas vide, sinon 0
     const char *nomFichier = "sauvegardePartie.txt";
-    FILE *fichier = fopen(nomFichier, "r"); 
+    FILE *fichier = fopen(nomFichier, "r");
 
     if (fichier == NULL) {
         printf("La sauvegarde n'existe pas\n");
@@ -215,7 +213,7 @@ void jouerSauvegarde(int grilleJoueur[9][9], int *continuer) { //verifierexisten
             quitterPartieAvecSauvegarde(ligne, grilleJoueur);
             break;
         }
-         
+
         colonne = choixcolonne();
         if (colonne == 10)
         {
@@ -236,7 +234,7 @@ void jouerSauvegarde(int grilleJoueur[9][9], int *continuer) { //verifierexisten
             *continuer = 0;
             break;
         }
-        
+
     }while (continuer);
     }
 }
