@@ -45,28 +45,75 @@ void genererGrilleDepart(int grilleComplete[9][9], int grilleDepart[9][9], int n
     }
 }
 
-void afficherGrille(int grille[9][9]){
+
+void afficherGrille(int grille[9][9]) {
     nettoyerEcran();
-    printf("\n-------------------------\n");
-    for(int ligne = 0; ligne < 9; ligne++){ // Parcours des lignes
-        if(ligne % 3 == 0 && ligne != 0){ // Affiche une ligne horizontale toutes les 3 lignes
-           printf("-------------------------\n");
-        }
-         for(int colonne = 0; colonne < 9; colonne++){ // Parcours des colonnes
-            if (colonne% 3 == 0 || colonne == 0 || colonne == 9){ // Affiche une ligne verticale toutes les 3 colonnes
-                printf("| ");
-            }
-            printf("%d ", grille[ligne][colonne]);
-         }
-         if (ligne !=8){
-            printf("|\n|       |       |       |\n");
-         }else{
-            printf("|\n");
-         }
+    int i, j;
+
+    // Numéros de colonnes
+    printf("     ");
+    for (j = 0; j < 9; j++) {
+        printf(" %d  ", j + 1);
     }
-    printf("-------------------------\n");
     printf("\n");
+
+    // Ligne supérieure
+    printf("   ┌");
+    for (j = 0; j < 9; j++) {
+        printf("───");
+        if (j == 8) printf("┐");
+        else printf("┬");
+    }
+    printf("\n");
+
+    for (i = 0; i < 9; i++) {
+        // Numéro de ligne
+        printf(" %d │", i + 1);
+
+        for (j = 0; j < 9; j++) {
+            if (grille[i][j] == 0)
+                printf("   ");
+            else
+                printf(" %d ", grille[i][j]);
+
+            printf("│");
+        }
+        printf("\n");
+
+        // Séparations horizontales
+        if (i == 8) {
+            printf("   └");
+            for (j = 0; j < 9; j++) {
+                printf("───");
+                if (j == 8) printf("┘");
+                else printf("┴");
+            }
+        } else {
+            printf("   ├");
+            for (j = 0; j < 9; j++) {
+                printf("───");
+                if (j == 8) printf("┤");
+                else printf("┼");
+            }
+        }
+        printf("\n");
+    }
+
+    // Indication pour quitter le jeu
+    HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
+    COORD position;
+    position.X = 60;
+    position.Y = 17;
+    SetConsoleCursorPosition(hConsole, position);
+    printf("*******************************************\n");
+    position.Y = 18;
+    SetConsoleCursorPosition(hConsole, position);
+    printf("**     tapez 10 pour sortir du jeu       **\n");
+    position.Y = 19;
+    SetConsoleCursorPosition(hConsole, position);
+    printf("*******************************************\n");
 }
+
 
 void casemodifiable(int grilleJoueur[9][9], int ligne, int colonne, int valeur){
    if (grilleJoueur[ligne - 1][colonne - 1] == 0 ){

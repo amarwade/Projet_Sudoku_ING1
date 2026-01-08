@@ -5,6 +5,8 @@
 
 int main()
 {
+    system("cls");SetConsoleOutputCP(65001); // UTF-8
+
     jouer();
 
     return 0;

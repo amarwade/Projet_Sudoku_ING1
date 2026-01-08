@@ -4,35 +4,32 @@
 
 int choixLigne() {
     int ligne;
-    HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
-
-    // Couleur jaune
-    SetConsoleTextAttribute(hConsole, FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_INTENSITY);
+    HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);//
 
     COORD position;
 
     printf("\n");
-        printf("*****************************************\n");
-        printf("**    Veuillez donner la ligne (1-9)   **\n");
-        printf("*****************************************\n");
-        printf("**               <<   >>               **\n");
-        printf("*****************************************\n");
+    printf("*****************************************\n");
+    printf("**    Veuillez donner la ligne (1-9)   **\n");
+    printf("*****************************************\n");
+    printf("**               <<   >>               **\n");
+    printf("*****************************************\n");
     do
     {
         position.X = 20;
-        position.Y = 27;
+        position.Y = 24;
         SetConsoleCursorPosition(hConsole, position);
-        printf("  >>               **\n");
+        printf("  >>               **\n"); // Effacer l'ancienne saisie
         SetConsoleCursorPosition(hConsole, position);
         scanf("%d", &ligne);
+        if (ligne == 10) {
+            return 10;
+        }
         if (ligne < 1 || ligne > 9)
         {
             printf("\n    ===> Ligne non valide !   \n");
-        }  
-    } while (ligne < 1 || ligne > 9);
-
-    SetConsoleTextAttribute(hConsole, FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_BLUE);
-
+        } 
+    } while (ligne < 1 || ligne > 10);
 
     return ligne;
 }
@@ -40,32 +37,31 @@ int choixLigne() {
 int choixcolonne() {
     int colonne;
     HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
-    // Couleur jaune
-    SetConsoleTextAttribute(hConsole, FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_INTENSITY);
+
     COORD position;
-    printf("\n");
-        printf("*****************************************\n");
-        printf("**   Veuillez donner la colonne (1-9)  **\n");
-        printf("*****************************************\n");
-        printf("**               <<   >>               **\n");
-        printf("*****************************************\n");
+    printf("*****************************************\n");
+    printf("**   Veuillez donner la colonne (1-9)  **\n");
+    printf("*****************************************\n");
+    printf("**               <<   >>               **\n");
+    printf("*****************************************\n");
     do
     {
         position.X = 20;
-        position.Y = 32;
+        position.Y = 28;
         SetConsoleCursorPosition(hConsole, position);
-        printf("  >>               **\n");
+        printf("  >>               **\n"); // Effacer l'ancienne saisie
         SetConsoleCursorPosition(hConsole, position);
         scanf("%d", &colonne);
+        if (colonne == 10) {
+            return 10;
+        }
         if (colonne < 1 || colonne > 9)
         {
             printf("\n  ===> Colonne non valide !   \n");
         }
     } while (colonne < 1 || colonne > 9);
 
-    // Retour à la couleur par défaut (gris)
-    SetConsoleTextAttribute(hConsole, FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_BLUE);
-
+    printf("\n                                    ");
     return colonne;
 }
 
@@ -76,44 +72,34 @@ int modifiervaleur()    {
 
     // Affichage complet du cadre de saisie
     printf("\n\n");
-    position.X = 40;
-    position.Y = 13;
+    position.X = 60;
+    position.Y = 10;
     SetConsoleCursorPosition(hConsole, position);
     printf("**********************************************\n");
-    position.Y = 14;
+    position.Y = 11;
     SetConsoleCursorPosition(hConsole, position);
     printf("**  Veuillez saisir un chiffre entre(1-9):  **\n");
-    position.Y = 15;
+    position.Y = 12;
     SetConsoleCursorPosition(hConsole, position);
     printf("**********************************************\n");
-    position.Y = 16;
+    position.Y = 13;
     SetConsoleCursorPosition(hConsole, position);
     printf("                 <<   >>                 \n");
-    position.X = 60;
-    position.Y = 20;
-    SetConsoleCursorPosition(hConsole, position);
-    printf("*******************************************\n");
-    position.Y = 21;
-    SetConsoleCursorPosition(hConsole, position);
-    printf("**     tapez 10 pour sortir du jeu       **\n");
-    position.Y = 22;
-    SetConsoleCursorPosition(hConsole, position);
-    printf("*******************************************\n");
 
 
     do {
         // Positionne le curseur pour la saisie
-        position.X = 60;
-        position.Y = 16;
+        position.X = 80;
+        position.Y = 13;
         SetConsoleCursorPosition(hConsole, position);
 
         // lecture et gestion des erreurs de saisie
-        if (scanf("%d", &chiffre) != 1) {
+        if (scanf("%d", &chiffre) != 1) { // Si la saisie n'est pas un entier
             while (getchar() != '\n'); // vider le buffer
             chiffre = 0;
             // Message d'erreur
-            position.X = 60;
-            position.Y = 25;
+            position.X = 70;
+            position.Y = 15;
             SetConsoleCursorPosition(hConsole, position);
             printf("    ===> Erreur de saisie !   \n");
         }
@@ -121,8 +107,10 @@ int modifiervaleur()    {
             return 10;
          }
         else if (chiffre < 1 || chiffre > 9){
+            SetConsoleCursorPosition(hConsole, position);
+            printf("  >>               \n");
             position.X = 60;
-            position.Y = 25;
+            position.Y = 15;
             SetConsoleCursorPosition(hConsole, position);
             printf("    ===> Choix non valide !   \n");}
     } while (chiffre < 1 || chiffre > 9);
