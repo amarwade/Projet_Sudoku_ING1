@@ -118,11 +118,11 @@ int choixMenu() {
             choix = 0;
             // Message d'erreur
             printf("    ===> Erreur de saisie !   \n");
-        } else if (choix < 1 || choix > 4)
+        } else if (choix < 1 || choix > 4){
         // Message d'erreur et effacement de l'ancienne saisie
             SetConsoleCursorPosition(hConsole, position);
             printf("  >>               \n");
-            printf("    ===> Choix non valide !   \n");
+            printf("    ===> Choix non valide !   \n");}
     } while (choix < 1 || choix > 4);
 
     return choix;
@@ -134,7 +134,7 @@ int choixNiveauDifficulte(){
     HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
 
     // Affichage complet du cadre de saisie
-    printf("\n"); 
+    printf("\n");
     printf("             ***************************************************\n");
     printf("             **          Veuillez faire votre choix(1-4)      **\n");
     printf("             ***************************************************\n");
@@ -150,13 +150,13 @@ int choixNiveauDifficulte(){
         if (scanf("%d", &choix) != 1) {
             while (getchar() != '\n'); // vider le buffer
             choix = 0;
-            // Message d'erreur 
+            // Message d'erreur
             printf("    ===> Erreur de saisie !   \n");
-        } else if (choix < 1 || choix > 4)
+        } else if (choix < 1 || choix > 4){
         // Message d'erreur et effacement de l'ancienne saisie
             SetConsoleCursorPosition(hConsole, position);
             printf("  >>               \n");
-            printf("    ===> Choix non valide !   \n");
+            printf("    ===> Choix non valide !   \n");}
     } while (choix < 1 || choix > 4);
 
     return choix;

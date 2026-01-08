@@ -8,7 +8,7 @@ int choixLigne() {
 
     COORD position;
 
-    printf("\n");
+    printf("\n\n\n\n\n\n");
     printf("*****************************************\n");
     printf("**    Veuillez donner la ligne (1-9)   **\n");
     printf("*****************************************\n");
@@ -17,7 +17,7 @@ int choixLigne() {
     do
     {
         position.X = 20;
-        position.Y = 24;
+        position.Y = 29;
         SetConsoleCursorPosition(hConsole, position);
         printf("  >>               **\n"); // Effacer l'ancienne saisie
         SetConsoleCursorPosition(hConsole, position);
@@ -47,7 +47,7 @@ int choixcolonne() {
     do
     {
         position.X = 20;
-        position.Y = 28;
+        position.Y = 33;
         SetConsoleCursorPosition(hConsole, position);
         printf("  >>               **\n"); // Effacer l'ancienne saisie
         SetConsoleCursorPosition(hConsole, position);
@@ -84,12 +84,12 @@ int modifiervaleur()    {
     printf("**********************************************\n");
     position.Y = 13;
     SetConsoleCursorPosition(hConsole, position);
-    printf("                 <<   >>                 \n");
+    printf("                  <<   >>                 \n");
 
 
     do {
         // Positionne le curseur pour la saisie
-        position.X = 80;
+        position.X = 81;
         position.Y = 13;
         SetConsoleCursorPosition(hConsole, position);
 

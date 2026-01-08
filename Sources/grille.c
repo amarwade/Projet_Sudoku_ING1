@@ -49,7 +49,7 @@ void genererGrilleDepart(int grilleComplete[9][9], int grilleDepart[9][9], int n
 void afficherGrille(int grille[9][9]) {
     nettoyerEcran();
     int i, j;
-
+    printf("\n\n\n\n");
     // Numéros de colonnes
     printf("     ");
     for (j = 0; j < 9; j++) {
