@@ -46,8 +46,10 @@ void genererGrilleDepart(int grilleComplete[9][9], int grilleDepart[9][9], int n
 }
 
 
-void afficherGrille(int grille[9][9]) {
+void afficherGrille(int grille[9][9], bool highlightErrors) {
     nettoyerEcran();
+    HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
+    
     int i, j;
     printf("\n\n\n\n");
     // Numéros de colonnes
@@ -73,8 +75,15 @@ void afficherGrille(int grille[9][9]) {
         for (j = 0; j < 9; j++) {
             if (grille[i][j] == 0)
                 printf("   ");
-            else
+            else {
+                if (highlightErrors && celluleEnErreur(grille, i, j)) {
+                    SetConsoleTextAttribute(hConsole, FOREGROUND_RED | FOREGROUND_INTENSITY); //Rouge pour les erreurs
+                }
                 printf(" %d ", grille[i][j]);
+                if (highlightErrors && celluleEnErreur(grille, i, j)) {
+                    SetConsoleTextAttribute(hConsole, FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_BLUE); // Remettre la couleur par défaut 
+                }
+            }
 
             printf("│");
         }
@@ -100,7 +109,6 @@ void afficherGrille(int grille[9][9]) {
     }
 
     // Indication pour quitter le jeu
-    HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
     COORD position;
     position.X = 60;
     position.Y = 17;
@@ -115,10 +123,10 @@ void afficherGrille(int grille[9][9]) {
 }
 
 
-void casemodifiable(int grilleJoueur[9][9], int ligne, int colonne, int valeur){
-   if (grilleJoueur[ligne - 1][colonne - 1] == 0 ){
+void casemodifiable(int grilleDepart[9][9], int grilleJoueur[9][9], int ligne, int colonne, int valeur){
+   if (grilleDepart[ligne - 1][colonne - 1] == 0 ){
       grilleJoueur[ligne - 1][colonne - 1] = valeur;
-    }else if (grilleJoueur[ligne - 1][colonne - 1] != 0) {
+    }else if (grilleDepart[ligne - 1][colonne - 1] != 0) {
         COORD position;
         HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
         position.X = 60;
@@ -209,4 +217,24 @@ bool verifierGrilleComplete(int grille[9][9]) { // Vérifie si la grille joueure
         }
     }
     return true;
+}
+
+bool celluleEnErreur(int grille[9][9], int ligne, int colonne) { //
+    int val = grille[ligne][colonne];
+    if (val == 0) return false; 
+    //
+    int count = 0;
+    for(int j=0; j<9; j++) if(grille[ligne][j] == val) count++;
+    if(count > 1) return true;
+    
+    count = 0;
+    for(int i=0; i<9; i++) if(grille[i][colonne] == val) count++;
+    if(count > 1) return true;
+    
+    int startL = (ligne/3)*3;
+    int startC = (colonne/3)*3;
+    count = 0;
+    for(int i=0; i<3; i++) for(int j=0; j<3; j++) if(grille[startL+i][startC+j] == val) count++;
+    if(count > 1) return true;
+    return false;
 }
