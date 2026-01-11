@@ -75,15 +75,15 @@ void afficherGrille(int grille[9][9], bool highlightErrors) {
         for (j = 0; j < 9; j++) {
             if (grille[i][j] == 0)
                 printf("   ");
-            else {
-                if (highlightErrors && celluleEnErreur(grille, i, j)) {
+            else { // Affichage avec mise en évidence des erreurs
+                /* if (highlightErrors && celluleEnErreur(grille, i, j)) {
                     SetConsoleTextAttribute(hConsole, FOREGROUND_RED | FOREGROUND_INTENSITY); //Rouge pour les erreurs
-                }
+                }*/
                 printf(" %d ", grille[i][j]);
-                if (highlightErrors && celluleEnErreur(grille, i, j)) {
+                /*if (highlightErrors && celluleEnErreur(grille, i, j)) {
                     SetConsoleTextAttribute(hConsole, FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_BLUE); // Remettre la couleur par défaut 
-                }
-            }
+                }*/
+            } 
 
             printf("│");
         }

@@ -25,7 +25,7 @@ void jouer(){ // Fonction principale de jeu
                 switch (niveau) {
                     //NIVEAU FACILE
                     case 1:
-                        jouerNiveau(grilleComplet, grilleDepart, grilleJoueur, &continuer, 1);
+                        jouerNiveau(grilleComplet, grilleDepart, grilleJoueur, &continuer, 2);
                         break;
 
                     //NIVEAU MOYEN
@@ -100,7 +100,7 @@ void jouerNiveau(int grilleComplet[9][9], int grilleDepart[9][9], int grilleJoue
                 printf("Felicitations ! vous avez rempli toute la grille correctement!\n");
                 position.Y = 26;
                 SetConsoleCursorPosition(hConsole, position);
-                printf("Appuyez sur une touche pour revenir au menu...\n");
+                printf("Appuyez sur une touche pour revenir au menu...");
                 while(getchar() != '\n');
                 getchar();
                 *continuer = 0;
@@ -292,7 +292,7 @@ void jouerSauvegarde(int grilleDepart[9][9], int grilleJoueur[9][9], int *contin
                 printf("La grille est complete, mais elle contient des erreurs. Continuez a corriger.\n");
                 position.Y = 26;
                 SetConsoleCursorPosition(hConsole, position);
-                printf("Appuyez sur une touche pour continuer...\n");
+                printf("Appuyez sur une touche pour continuer...");
                 while(getchar() != '\n');
                 getchar();
             }

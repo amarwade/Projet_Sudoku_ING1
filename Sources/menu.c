@@ -59,7 +59,7 @@ void afficherAide() {
     printf("             |       2. Entrez un chiffre valide (de 1 a 9).                                               |\n");
     printf("             |       3. Si le chiffre est correct, il reste dans la case.                                  |\n");
     printf("             |       4. Si vous faites une erreur, vous pouvez corriger a tout moment.                     |\n");
-    printf("             |       5. Le jeu se termine quand la grille est completement remplie.                        |\n");
+    printf("             |       5. Le jeu se termine quand la grille est completement remplie et correcte.                        |\n");
     printf("             |---------------------------------------------------------------------------------------------|\n");
     printf("\n");
 
