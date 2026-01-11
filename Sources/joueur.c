@@ -269,26 +269,32 @@ void jouerSauvegarde(int grilleDepart[9][9], int grilleJoueur[9][9], int *contin
         }
         casemodifiable(grilleDepart, grilleJoueur, ligne, colonne, valeur);
 
+        COORD position;
+        HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
         if (verifierGrilleComplete(grilleJoueur)) {
             if (grilleValide(grilleJoueur)) {
-                printf("\n\n\n\n\n\n Felicitations ! vous avez rempli toute la grille correctement!\n");
-                printf("\n Appuyez sur une touche pour revenir au menu...\n");
+                position.X = 50;
+                position.Y = 25;
+                SetConsoleCursorPosition(hConsole, position);
+                printf("Felicitations ! vous avez rempli toute la grille correctement!\n");
+                position.Y = 26;
+                SetConsoleCursorPosition(hConsole, position);
+                printf("Appuyez sur une touche pour revenir au menu...\n");
                 while(getchar() != '\n');
                 getchar();
                 *continuer = 0; // terminer la partie
                 break;
             } else {
                 afficherGrille(grilleJoueur, true);
-                COORD position;
-                HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
-                position.X = 0;
+                position.X = 50;
                 position.Y = 25;
                 SetConsoleCursorPosition(hConsole, position);
                 printf("La grille est complete, mais elle contient des erreurs. Continuez a corriger.\n");
+                position.Y = 26;
+                SetConsoleCursorPosition(hConsole, position);
                 printf("Appuyez sur une touche pour continuer...\n");
                 while(getchar() != '\n');
                 getchar();
-                continue;
             }
         }
     }while (*continuer);
