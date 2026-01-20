@@ -25,7 +25,7 @@ void jouer(){ // Fonction principale de jeu
                 switch (niveau) {
                     //NIVEAU FACILE
                     case 1:
-                        jouerNiveau(grilleComplet, grilleDepart, grilleJoueur, &continuer, 2);
+                        jouerNiveau(grilleComplet, grilleDepart, grilleJoueur, &continuer, 0);
                         break;
 
                     //NIVEAU MOYEN
