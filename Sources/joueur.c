@@ -10,13 +10,13 @@ void jouer(){ // Fonction principale de jeu
     int grilleComplet[9][9];
     int grilleDepart[9][9];
     int grilleJoueur[9][9];
-    int continuer = 1;
+    int continuer = 1; // Variable pour contrôler la boucle de jeu
 
     do {
         afficherMenuPrincipal();
         choix = choixMenu();
         while (getchar() != '\n'); // vider le buffer si nécessaire
-
+        continuer = 1; // Réinitialiser continuer pour chaque nouvelle partie
         switch(choix) {
             case 1:
                 afficherNiveauxDifficulte();
@@ -279,7 +279,7 @@ void jouerSauvegarde(int grilleDepart[9][9], int grilleJoueur[9][9], int *contin
                 printf("Felicitations ! vous avez rempli toute la grille correctement!\n");
                 position.Y = 26;
                 SetConsoleCursorPosition(hConsole, position);
-                printf("Appuyez sur une touche pour revenir au menu...\n");
+                printf("Appuyez sur une touche pour revenir au menu...");
                 while(getchar() != '\n');
                 getchar();
                 *continuer = 0; // terminer la partie
