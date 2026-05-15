@@ -7,15 +7,15 @@
 void jouer(){ // Fonction principale de jeu
     int choix;
     int niveau;
-    int grilleComplet[9][9];
-    int grilleDepart[9][9];
-    int grilleJoueur[9][9];
+    int grilleComplet[TAILLE_GRILLE][TAILLE_GRILLE];
+    int grilleDepart[TAILLE_GRILLE][TAILLE_GRILLE];
+    int grilleJoueur[TAILLE_GRILLE][TAILLE_GRILLE];
     int continuer = 1; // Variable pour contrôler la boucle de jeu
 
     do {
         afficherMenuPrincipal();
         choix = choixMenu();
-        while (getchar() != '\n'); // vider le buffer si nécessaire
+        viderBuffer();
         continuer = 1; // Réinitialiser continuer pour chaque nouvelle partie
         switch(choix) {
             case 1:
@@ -25,7 +25,7 @@ void jouer(){ // Fonction principale de jeu
                 switch (niveau) {
                     //NIVEAU FACILE
                     case 1:
-                        jouerNiveau(grilleComplet, grilleDepart, grilleJoueur, &continuer, 0);
+                        jouerNiveau(grilleComplet, grilleDepart, grilleJoueur, &continuer, 2);
                         break;
 
                     //NIVEAU MOYEN
@@ -60,34 +60,38 @@ void jouer(){ // Fonction principale de jeu
     } while (choix != 4);
 }
 
-void jouerNiveau(int grilleComplet[9][9], int grilleDepart[9][9], int grilleJoueur[9][9], int *continuer, int nbreCasesAVider) {
-    chargerGrilleComplete(grilleComplet, "grilleComplete.txt");
-    genererGrilleDepart(grilleComplet, grilleDepart, nbreCasesAVider);
-    copierDansGrilleJoueur(grilleDepart, grilleJoueur);
+void boucleDeJeu(int grilleDepart[TAILLE_GRILLE][TAILLE_GRILLE], int grilleJoueur[TAILLE_GRILLE][TAILLE_GRILLE], int *continuer, bool afficherErreurs) {
+    bool messageErreurAffiche = false; // Pour n'afficher le message d'erreur qu'une seule fois
     do {
-        afficherGrille(grilleJoueur, false);
+        bool shouldHighlight = afficherErreurs || (verifierGrilleComplete(grilleJoueur) && !grilleValide(grilleJoueur));
+        afficherGrille(grilleJoueur, grilleDepart, shouldHighlight);
         int ligne, colonne, valeur;
         ligne = choixLigne();
-        if (ligne == 10)
+        if (ligne == VALEUR_SORTIE)
         {
             quitterPartieAvecSauvegarde(ligne, grilleDepart, grilleJoueur);
             break;
         }
 
-        colonne = choixcolonne();
-        if (colonne == 10)
+        colonne = choixColonne();
+        if (colonne == VALEUR_SORTIE)
         {
             quitterPartieAvecSauvegarde(colonne, grilleDepart, grilleJoueur);
             break;
         }
 
-        valeur = modifiervaleur();
-        if (valeur == 10)
+        valeur = modifierValeur();
+        if (valeur == VALEUR_SORTIE)
         {
             quitterPartieAvecSauvegarde(valeur, grilleDepart, grilleJoueur);
             break;
         }
-        casemodifiable(grilleDepart, grilleJoueur, ligne, colonne, valeur);
+        caseModifiable(grilleDepart, grilleJoueur, ligne, colonne, valeur);
+
+        // Réinitialiser le flag d'erreur si l'utilisateur modifie une case
+        if (grilleDepart[ligne - 1][colonne - 1] == 0) {
+            messageErreurAffiche = false;
+        }
 
         COORD position;
         HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
@@ -101,26 +105,40 @@ void jouerNiveau(int grilleComplet[9][9], int grilleDepart[9][9], int grilleJoue
                 position.Y = 26;
                 SetConsoleCursorPosition(hConsole, position);
                 printf("Appuyez sur une touche pour revenir au menu...");
-                while(getchar() != '\n');
+                viderBuffer();
                 getchar();
                 *continuer = 0;
                 break;
-            } else {
+            } else if (!messageErreurAffiche) {
+                // N'afficher le message d'erreur que si ce n'est pas déjà fait
                 position.X = 50;
                 position.Y = 25;
                 SetConsoleCursorPosition(hConsole, position);
-                printf(" La grille est complete, mais elle contient des erreurs. Corrigez.\n");
+                printf(" La grille est complete mais invalide. Corrigez.\n");
                 position.Y = 26;
                 SetConsoleCursorPosition(hConsole, position);
                 printf(" Appuyez sur une touche pour continuer...\n");
-                while(getchar() != '\n');
-                getchar();
+                viderBuffer();
+                viderBuffer();
+                messageErreurAffiche = true;
             }
         }
     } while (*continuer);
 }
 
-void quitterPartieAvecSauvegarde(int val, int grilleDepart[9][9], int grilleJoueur[9][9]) {
+void jouerNiveau(int grilleComplet[TAILLE_GRILLE][TAILLE_GRILLE], int grilleDepart[TAILLE_GRILLE][TAILLE_GRILLE], int grilleJoueur[TAILLE_GRILLE][TAILLE_GRILLE], int *continuer, int nbreCasesAVider) {
+    if (!chargerGrilleComplete(grilleComplet, "grilleComplete.txt")) {
+        printf("Erreur lors du chargement de la grille. Retour au menu.\n");
+        viderBuffer();
+        getchar();
+        return;
+    }
+    genererGrilleDepart(grilleComplet, grilleDepart, nbreCasesAVider);
+    copierDansGrilleJoueur(grilleDepart, grilleJoueur);
+    boucleDeJeu(grilleDepart, grilleJoueur, continuer, false);
+}
+
+void quitterPartieAvecSauvegarde(int val, int grilleDepart[TAILLE_GRILLE][TAILLE_GRILLE], int grilleJoueur[TAILLE_GRILLE][TAILLE_GRILLE]) {
             nettoyerEcran();
             if (demanderSauvegarde()) {
                 sauvegarderGrilleJoueur(grilleDepart, grilleJoueur, "sauvegardePartie.txt");
@@ -149,7 +167,7 @@ int demanderSauvegarde(){ // Demande à l'utilisateur s'il veut sauvegarder avan
     return (reponse == 'O'); // Retourne 1 si oui, 0 si non
 }
 
-void sauvegarderGrilleJoueur(int grilleDepart[9][9], int grilleJoueur[9][9], const char *nomFichier) { // Sauvegarde la grille du joueur dans un fichier
+void sauvegarderGrilleJoueur(int grilleDepart[TAILLE_GRILLE][TAILLE_GRILLE], int grilleJoueur[TAILLE_GRILLE][TAILLE_GRILLE], const char *nomFichier) { // Sauvegarde la grille du joueur dans un fichier
     FILE *fichier = fopen(nomFichier, "w"); // Ouverture en écriture
 
     if (fichier == NULL) {
@@ -158,8 +176,8 @@ void sauvegarderGrilleJoueur(int grilleDepart[9][9], int grilleJoueur[9][9], con
     }
 
     // Écriture de la grille départ dans le fichier
-    for (int i = 0; i < 9; i++) {
-        for (int j = 0; j < 9; j++) {
+    for (int i = 0; i < TAILLE_GRILLE; i++) {
+        for (int j = 0; j < TAILLE_GRILLE; j++) {
             fprintf(fichier, "%d", grilleDepart[i][j]);
 
             if (j < 8) {
@@ -170,8 +188,8 @@ void sauvegarderGrilleJoueur(int grilleDepart[9][9], int grilleJoueur[9][9], con
     }
 
     // Écriture de la grille joueur dans le fichier
-    for (int i = 0; i < 9; i++) {
-        for (int j = 0; j < 9; j++) {
+    for (int i = 0; i < TAILLE_GRILLE; i++) {
+        for (int j = 0; j < TAILLE_GRILLE; j++) {
             fprintf(fichier, "%d", grilleJoueur[i][j]);
 
             if (j < 8) {
@@ -187,7 +205,7 @@ void sauvegarderGrilleJoueur(int grilleDepart[9][9], int grilleJoueur[9][9], con
 
     // Attendre que l'utilisateur appuie sur une touche
     printf("Appuyez sur une touche pour aller au menu principal ...\n");
-    while (getchar() != '\n');
+    viderBuffer();
     getchar();
 
 }
@@ -207,7 +225,7 @@ int verifierexistencesauvegarde(){ //renvoie 1 si la sauvegarde existe et n'est 
         printf("il n'y a pas de sauvegarde disponible.\n");
         printf("\n");
         printf("Appuyez sur une touche pour aller au menu principal ...\n");
-        while (getchar() != '\n');
+        viderBuffer();
 
         fclose(fichier);
         return 0;
@@ -218,85 +236,38 @@ int verifierexistencesauvegarde(){ //renvoie 1 si la sauvegarde existe et n'est 
     return 1;
 }
 
-void chargerGrilleDepuisFichier(int grilleDepart[9][9], int grilleJoueur[9][9], const char *fichier) {
+int chargerGrilleDepuisFichier(int grilleDepart[TAILLE_GRILLE][TAILLE_GRILLE], int grilleJoueur[TAILLE_GRILLE][TAILLE_GRILLE], const char *fichier) {
     FILE *f = fopen(fichier, "r");
     if (!f) {
         printf("Erreur : impossible d'ouvrir %s\n", fichier);
-        exit(1);
+        return 0;
     }
 
-    for (int i = 0; i < 9; i++) {
-        for (int j = 0; j < 9; j++) {
+    for (int i = 0; i < TAILLE_GRILLE; i++) {
+        for (int j = 0; j < TAILLE_GRILLE; j++) {
             fscanf(f, "%d", &grilleDepart[i][j]);
         }
     }
 
-    for (int i = 0; i < 9; i++) {
-        for (int j = 0; j < 9; j++) {
+    for (int i = 0; i < TAILLE_GRILLE; i++) {
+        for (int j = 0; j < TAILLE_GRILLE; j++) {
             fscanf(f, "%d", &grilleJoueur[i][j]);
         }
     }
 
     fclose(f);
+    return 1;
 }
 
-void jouerSauvegarde(int grilleDepart[9][9], int grilleJoueur[9][9], int *continuer) { //verifierexistencesauvegarde() doit etre appele avant
+void jouerSauvegarde(int grilleDepart[TAILLE_GRILLE][TAILLE_GRILLE], int grilleJoueur[TAILLE_GRILLE][TAILLE_GRILLE], int *continuer) { //verifierexistencesauvegarde() doit etre appele avant
     if (verifierexistencesauvegarde()==1) //si la sauvegarde existe et n'est pas vide
     {
-        chargerGrilleDepuisFichier(grilleDepart, grilleJoueur, "sauvegardePartie.txt");
-        do {
-        afficherGrille(grilleJoueur, false);
-        int ligne, colonne, valeur;
-        ligne = choixLigne();
-        if (ligne == 10)
-        {
-            quitterPartieAvecSauvegarde(ligne, grilleDepart, grilleJoueur);
-            break;
+        if (!chargerGrilleDepuisFichier(grilleDepart, grilleJoueur, "sauvegardePartie.txt")) {
+            printf("Erreur lors du chargement de la sauvegarde. Retour au menu.\n");
+            viderBuffer();
+            getchar();
+            return;
         }
-
-        colonne = choixcolonne();
-        if (colonne == 10)
-        {
-            quitterPartieAvecSauvegarde(colonne, grilleDepart, grilleJoueur);
-            break;
-        }
-
-        valeur = modifiervaleur();
-        if (valeur == 10)
-        {
-            quitterPartieAvecSauvegarde(valeur, grilleDepart, grilleJoueur);
-            break;
-        }
-        casemodifiable(grilleDepart, grilleJoueur, ligne, colonne, valeur);
-
-        COORD position;
-        HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
-        if (verifierGrilleComplete(grilleJoueur)) {
-            if (grilleValide(grilleJoueur)) {
-                position.X = 50;
-                position.Y = 25;
-                SetConsoleCursorPosition(hConsole, position);
-                printf("Felicitations ! vous avez rempli toute la grille correctement!\n");
-                position.Y = 26;
-                SetConsoleCursorPosition(hConsole, position);
-                printf("Appuyez sur une touche pour revenir au menu...");
-                while(getchar() != '\n');
-                getchar();
-                *continuer = 0; // terminer la partie
-                break;
-            } else {
-                afficherGrille(grilleJoueur, true);
-                position.X = 50;
-                position.Y = 25;
-                SetConsoleCursorPosition(hConsole, position);
-                printf("La grille est complete, mais elle contient des erreurs. Continuez a corriger.\n");
-                position.Y = 26;
-                SetConsoleCursorPosition(hConsole, position);
-                printf("Appuyez sur une touche pour continuer...");
-                while(getchar() != '\n');
-                getchar();
-            }
-        }
-    }while (*continuer);
+        boucleDeJeu(grilleDepart, grilleJoueur, continuer, true);
     }
 }

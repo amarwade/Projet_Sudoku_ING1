@@ -114,7 +114,7 @@ int choixMenu() {
 
         // lecture et gestion des erreurs de saisie
         if (scanf("%d", &choix) != 1) {
-            while (getchar() != '\n'); // vider le buffer
+            viderBuffer();
             choix = 0;
             // Message d'erreur
             printf("    ===> Erreur de saisie !   \n");
@@ -148,7 +148,7 @@ int choixNiveauDifficulte(){
 
         // lecture et gestion des erreurs de saisie
         if (scanf("%d", &choix) != 1) {
-            while (getchar() != '\n'); // vider le buffer
+            viderBuffer();
             choix = 0;
             // Message d'erreur
             printf("    ===> Erreur de saisie !   \n");
@@ -160,5 +160,9 @@ int choixNiveauDifficulte(){
     } while (choix < 1 || choix > 4);
 
     return choix;
+}
+
+void viderBuffer() {
+    while (getchar() != '\n');
 }
 

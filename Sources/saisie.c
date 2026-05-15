@@ -22,19 +22,19 @@ int choixLigne() {
         printf("  >>               **\n"); // Effacer l'ancienne saisie
         SetConsoleCursorPosition(hConsole, position);
         scanf("%d", &ligne);
-        if (ligne == 10) {
-            return 10;
+        if (ligne == VALEUR_SORTIE) {
+            return VALEUR_SORTIE;
         }
-        if (ligne < 1 || ligne > 9)
+        if (ligne < VALEUR_MIN || ligne > VALEUR_MAX)
         {
             printf("\n    ===> Ligne non valide !   \n");
         } 
-    } while (ligne < 1 || ligne > 10);
+    } while (ligne < VALEUR_MIN || ligne > VALEUR_SORTIE);
 
     return ligne;
 }
 
-int choixcolonne() {
+int choixColonne() {
     int colonne;
     HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
 
@@ -52,20 +52,20 @@ int choixcolonne() {
         printf("  >>               **\n"); // Effacer l'ancienne saisie
         SetConsoleCursorPosition(hConsole, position);
         scanf("%d", &colonne);
-        if (colonne == 10) {
-            return 10;
+        if (colonne == VALEUR_SORTIE) {
+            return VALEUR_SORTIE;
         }
-        if (colonne < 1 || colonne > 9)
+        if (colonne < VALEUR_MIN || colonne > VALEUR_MAX)
         {
             printf("\n  ===> Colonne non valide !   \n");
         }
-    } while (colonne < 1 || colonne > 9);
+    } while (colonne < VALEUR_MIN || colonne > VALEUR_MAX);
 
     printf("\n                                    ");
     return colonne;
 }
 
-int modifiervaleur()    {
+int modifierValeur()    {
     int chiffre;
     COORD position;
     HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
@@ -95,7 +95,7 @@ int modifiervaleur()    {
 
         // lecture et gestion des erreurs de saisie
         if (scanf("%d", &chiffre) != 1) { // Si la saisie n'est pas un entier
-            while (getchar() != '\n'); // vider le buffer
+            viderBuffer();
             chiffre = 0;
             // Message d'erreur
             position.X = 70;
@@ -103,17 +103,17 @@ int modifiervaleur()    {
             SetConsoleCursorPosition(hConsole, position);
             printf("    ===> Erreur de saisie !   \n");
         }
-         else if (chiffre == 10) {
-            return 10;
+         else if (chiffre == VALEUR_SORTIE) {
+            return VALEUR_SORTIE;
          }
-        else if (chiffre < 1 || chiffre > 9){
+        else if (chiffre < VALEUR_MIN || chiffre > VALEUR_MAX){
             SetConsoleCursorPosition(hConsole, position);
             printf("  >>               \n");
             position.X = 60;
             position.Y = 15;
             SetConsoleCursorPosition(hConsole, position);
             printf("    ===> Choix non valide !   \n");}
-    } while (chiffre < 1 || chiffre > 9);
+    } while (chiffre < VALEUR_MIN || chiffre > VALEUR_MAX);
 
 
     return chiffre;

@@ -1,16 +1,24 @@
+#ifndef JOUEUR_H
+#define JOUEUR_H
+
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
 #include <ctype.h>  // pour toupper()
+#include "constants.h"
 
 void jouer();
 
 int demanderSauvegarde();
 
-void sauvegarderGrilleJoueur(int grilleDepart[9][9], int grilleJoueur[9][9], const char *nomFichier);
+void sauvegarderGrilleJoueur(int grilleDepart[TAILLE_GRILLE][TAILLE_GRILLE], int grilleJoueur[TAILLE_GRILLE][TAILLE_GRILLE], const char *nomFichier);
 
-void jouerNiveau(int grilleComplet[9][9], int grilleDepart[9][9], int grilleJoueur[9][9], int *continuer, int nbreCasesAVider);
+void jouerNiveau(int grilleComplet[TAILLE_GRILLE][TAILLE_GRILLE], int grilleDepart[TAILLE_GRILLE][TAILLE_GRILLE], int grilleJoueur[TAILLE_GRILLE][TAILLE_GRILLE], int *continuer, int nbreCasesAVider);
 int verifierexistencesauvegarde();
-void chargerGrilleDepuisFichier(int grilleDepart[9][9], int grilleJoueur[9][9], const char *fichier);
-void jouerSauvegarde(int grilleDepart[9][9], int grilleJoueur[9][9], int *continuer);
+int chargerGrilleDepuisFichier(int grilleDepart[TAILLE_GRILLE][TAILLE_GRILLE], int grilleJoueur[TAILLE_GRILLE][TAILLE_GRILLE], const char *fichier);
+void jouerSauvegarde(int grilleDepart[TAILLE_GRILLE][TAILLE_GRILLE], int grilleJoueur[TAILLE_GRILLE][TAILLE_GRILLE], int *continuer);
 
-void quitterPartieAvecSauvegarde(int val, int grilleDepart[9][9], int grilleJoueur[9][9]);
+void quitterPartieAvecSauvegarde(int val, int grilleDepart[TAILLE_GRILLE][TAILLE_GRILLE], int grilleJoueur[TAILLE_GRILLE][TAILLE_GRILLE]);
+void boucleDeJeu(int grilleDepart[TAILLE_GRILLE][TAILLE_GRILLE], int grilleJoueur[TAILLE_GRILLE][TAILLE_GRILLE], int *continuer, bool afficherErreurs);
+
+#endif // JOUEUR_H

@@ -1,11 +1,17 @@
+#ifndef MENU_H
+#define MENU_H
+
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h> 
+#include <string.h>
 
-void afficherMenuPrincipal(); //ok
-void afficherAide(); //ok
-void quitterJeu(); //ok
-void nettoyerEcran(); //ok
-void afficherNiveauxDifficulte(); // ok
-int choixMenu(); //ok
-int choixNiveauDifficulte(); //ok
+void afficherMenuPrincipal();
+void afficherAide();
+void quitterJeu();
+void nettoyerEcran();
+void afficherNiveauxDifficulte();
+int choixMenu();
+int choixNiveauDifficulte();
+void viderBuffer();
+
+#endif // MENU_H
