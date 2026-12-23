@@ -2,6 +2,18 @@
 
 Un jeu de Sudoku en console développé en C avec l'IDE Code::Blocks.
 
+## Aperçu
+
+![Partie en cours : chiffres de départ en vert, chiffres saisis par le joueur en blanc](docs/captures/partie.webp)
+<p align="center"><sub>Partie en cours, niveau moyen : chiffres de départ en vert, saisies du joueur en blanc</sub></p>
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/captures/menu.webp" alt="Menu principal du jeu : nouvelle partie, charger une partie, aide, quitter" width="100%"><br><sub>Menu principal</sub></td>
+<td width="50%" valign="top"><img src="docs/captures/reprise.webp" alt="Partie sauvegardée puis reprise : les chiffres en conflit sont affichés en rouge" width="100%"><br><sub>Partie reprise : les chiffres en conflit sont en rouge</sub></td>
+</tr>
+</table>
+
 ## Description
 
 Ce projet implémente un jeu de Sudoku complet avec les fonctionnalités suivantes :
@@ -57,9 +69,9 @@ Exécutez l'exécutable `sudoku` ou lancez le projet depuis Code::Blocks.
 - **4 - Quitter** : Quitte le programme
 
 ### Niveaux de Difficulté
-- **Facile** : Grille complète (0 cases à vider)
-- **Moyen** : 40 cases à vider
-- **Difficile** : 50 cases à vider
+- **Facile** : 2 cases à remplir
+- **Moyen** : 40 cases à remplir
+- **Difficile** : 50 cases à remplir
 
 ### Contrôles
 - Entrez le numéro de ligne (1-9)
@@ -79,7 +91,7 @@ Exécutez l'exécutable `sudoku` ou lancez le projet depuis Code::Blocks.
 
 ## Auteurs
 
-Projet développé dans le cadre du cours ING1.
+Projet réalisé en équipe dans le cadre du cours ING1. Les contributions de chacun sont visibles dans l'historique des commits.
 
 ## Licence
 
